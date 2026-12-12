@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1b2566" />
-  <meta name="description" content="HVNH Lịch Sử Đảng CSVN (PLT10A) — Ôn tập theo 10 đề & 3 chương, thi thử bấm giờ, Flashcard 3D, Bảng Đại hội I–XIV, Sổ tay câu sai và Import đề." />
+  <meta name="description" content="HVNH Lịch Sử Đảng CSVN (PLT10A) — Ôn tập 3 phần (Tự luận trọng tâm 80 câu, Vở bài tập 90 câu, Tổng hợp 380 câu), thi thử bấm giờ, Flashcard 3D, Bảng Đại hội I–XIV và Sổ tay câu sai." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="HVNH · Lịch Sử Đảng CSVN — Luyện Thi Cuối Kỳ (300 Câu)" />
-  <meta property="og:description" content="10 Đề × 30 Câu (90 gốc Word + 210 Slide HVNH), thi thử chuẩn phòng thi máy, Flashcard 3D, Bảng Đại hội I–XIV và Sổ tay câu sai." />
+  <meta property="og:title" content="HVNH · Lịch Sử Đảng CSVN — Luyện Thi Cuối Kỳ (380 Câu · Tự luận & Trắc nghiệm)" />
+  <meta property="og:description" content="Chia 3 phần ôn tập: Luyện tự luận (Câu 1, 2, 3, 5), Trắc nghiệm Vở bài tập (90 câu gốc) & Tổng hợp 10 Đề (380 câu), kèm Thi thử & Flashcard 3D." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="HVNH Sử Đảng" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4L8 13v19c0 14.5 10.2 25.2 24 28 13.8-2.8 24-13.5 24-28V13L32 4z' fill='%231b2566'/%3E%3Cpath d='M18 22h11c2.5 0 4 1.3 4 3.5v16c-1.5-1.2-3.5-1.8-6-1.8h-9V22zm28 0H35c-2.5 0-4 1.3-4 3.5v16c1.5-1.2 3.5-1.8 6-1.8h9V22z' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='31' r='2.8' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet" />
-  <title>HVNH · Lịch Sử Đảng CSVN — Luyện Thi Cuối Kỳ (10 Đề × 30 Câu)</title>
+  <title>HVNH · Lịch Sử Đảng CSVN — Luyện Thi Cuối Kỳ (380 Câu · Tự luận & Trắc nghiệm)</title>
   <style>
     :root {
       --bg: #f6f8fc;
@@ -675,6 +675,81 @@
     }
     html[data-theme="dark"] .subtab.active { color: #93c5fd; }
 
+    /* 3-Part Practice Mode Switcher */
+    .prac-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .prac-mode-card {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.16s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .prac-mode-card:hover { border-color: var(--navy); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .prac-mode-card.active {
+      border-color: var(--navy);
+      background: linear-gradient(135deg, var(--navy-soft), var(--surface));
+      box-shadow: 0 0 0 2px var(--navy-soft), var(--shadow-sm);
+    }
+    .prac-mode-card.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: var(--gold);
+    }
+    .prac-mode-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .prac-mode-card.active .prac-mode-num { background: var(--navy); color: #ffffff; }
+    .prac-mode-title { font-weight: 800; font-size: 0.94rem; color: var(--text); line-height: 1.3; }
+    .prac-mode-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
+    .essay-outline-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .essay-outline-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    @media (max-width: 920px) {
+      .prac-mode-grid { grid-template-columns: 1fr; }
+    }
+
     /* Preset cards in Exam setup */
     .preset-card {
       padding: 14px;
@@ -784,7 +859,7 @@
   <div id="topbar"></div>
   <main id="app" class="main"></main>
   <footer class="footer">
-    Học viện Ngân hàng (BAV) · Học phần PLT10A — Lịch sử Đảng Cộng sản Việt Nam · 10 Đề chuẩn (300 câu) & Bảng Đại hội I–XIV · Tiến độ lưu tự động trên thiết bị
+    Học viện Ngân hàng (BAV) · Học phần PLT10A — Lịch sử Đảng Cộng sản Việt Nam · 380 câu (Tự luận 80 + Vở bài tập 90 + Slide 210) & Bảng Đại hội I–XIV · Tiến độ lưu tự động trên thiết bị
   </footer>
   <div id="modal-root"></div>
   <div id="toast" class="toast"></div>
@@ -3971,6 +4046,1429 @@ const DECKS = [];
         ]
       }
     );
+
+const ESSAY_TOPICS = [
+    {
+        "id":  "essay_c1",
+        "code":  "Câu 1",
+        "shortTitle":  "Câu 1 · Tìm đường cứu nước (tr. 25–30)",
+        "title":  "Câu 1: Vai trò của Nguyễn Ái Quốc trong tìm đường cứu nước và thành lập Đảng (1911–1930)",
+        "pages":  "Giáo trình tr. 25–30",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "outline":  [
+                        "Ý 1 (1911–1920 · Tìm đường cứu nước): Ra đi năm 1911; chịu ảnh hưởng CMT10 Nga (1917); gia nhập Đảng Xã hội Pháp (đầu 1919); gửi Bản Yêu sách 8 điểm tới Hội nghị Vécxây (6/1919); đọc Sơ thảo Luận cương của Lênin trên báo L’Humanité (7/1920); tán thành Quốc tế Cộng sản và sáng lập ĐCS Pháp (12/1920).",
+                        "Ý 2 (1921–1929 · Chuẩn bị tư tưởng, chính trị, tổ chức): Lập Hội Liên hiệp thuộc địa (1921), báo Le Paria, Trưởng Tiểu ban Nghiên cứu Đông Dương (1922); khẳng định con đường giải phóng dân tộc gắn với CMVS, liên minh công–nông là gốc, cần Đảng cách mệnh, phong trào Vô sản hóa (29/9/1928); đến Quảng Châu (11/1924), lập Cộng sản đoàn (2/1925), Hội VNCMTN (6/1925), báo Thanh niên (21/6/1925), mở \u003e10 lớp huấn luyện, xuất bản Đường Cách mệnh (1927).",
+                        "Ý 3 (1929–2/1930 · Hợp nhất 3 tổ chức CS, Cương lĩnh đầu tiên \u0026 Ý nghĩa): 3 tổ chức CS (ĐDCSĐ 17/6/1929, ANCSĐ 11/1929, ĐDCSLĐ 9–12/1929); Nguyễn Ái Quốc triệu tập (23/12/1929) \u0026 chủ trì Hội nghị hợp nhất (6/1–7/2/1930) tại Cửu Long (Hồng Kông) với 5 điểm thảo luận; thông qua Cương lĩnh chính trị đầu tiên (Chánh cương vắn tắt, Sách lược vắn tắt); ngày 24/2/1930 hợp nhất ĐDCSLĐ; chấm dứt khủng hoảng đường lối và mở ra bước ngoặt lịch sử."
+                    ]
+    },
+    {
+        "id":  "essay_c2",
+        "code":  "Câu 2",
+        "shortTitle":  "Câu 2 · Hội nghị Trung ương 8 (tr. 40–42)",
+        "title":  "Câu 2: Hội nghị Ban Chấp hành Trung ương lần thứ 8 (tháng 5-1941)",
+        "pages":  "Giáo trình tr. 40–42",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "outline":  [
+                        "Bối cảnh lịch sử (tr. 40): CTTG II bùng nổ (9/1939), Đức đánh Pháp (6/1940), đánh Liên Xô (6/1941); Pháp phát xít hóa và áp dụng kinh tế chỉ huy; Nhật vào Đông Dương (9/1940) khiến nhân dân chịu cảnh \"một cổ hai tròng\"; tiền đề từ HNTW 6 (11/1939, Bà Điểm) và HNTW 7 (11/1940, Đình Bảng).",
+                        "6 nội dung cơ bản (tr. 41–42, Nguyễn Ái Quốc chủ trì tại lán Khuổi Nậm, Pác Bó, Cao Bằng; bầu Trường Chinh làm Tổng Bí thư): (1) Mâu thuẫn chủ yếu: dân tộc VN vs phát xít Pháp–Nhật; (2) Thay đổi chiến lược, giải phóng dân tộc là nhiệm vụ cần kíp, tạm gác khẩu hiệu CM ruộng đất; (3) Dân tộc tự quyết trong khuôn khổ từng nước Đông Dương; (4) Thành lập Mặt trận Việt Minh, các đoàn thể mang tên \"cứu quốc\"; (5) Thành lập nước VNDCCH theo tinh thần tân dân chủ; (6) Chuẩn bị khởi nghĩa vũ trang là nhiệm vụ trung tâm, dự đoán điều kiện \u0026 thời cơ.",
+                        "Ý nghĩa lịch sử (tr. 42): Hoàn chỉnh chủ trương chuyển hướng chiến lược từ HNTW 11/1939; khắc phục triệt để hạn chế Luận cương 10/1930; khẳng định lại đường lối đúng đắn trong Cương lĩnh đầu tiên và tư tưởng GPDT của Nguyễn Ái Quốc; trở thành ngọn cờ dẫn đường đánh Pháp, đuổi Nhật."
+                    ]
+    },
+    {
+        "id":  "essay_c3",
+        "code":  "Câu 3",
+        "shortTitle":  "Câu 3 · Đường lối KC chống Pháp (tr. 62–64)",
+        "title":  "Câu 3: Đường lối kháng chiến chống thực dân Pháp (1945–1947)",
+        "pages":  "Giáo trình tr. 62–64",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "outline":  [
+                        "6 văn kiện tập trung thể hiện (tr. 62–63): Chỉ thị Kháng chiến kiến quốc (25/11/1945), Tình hình và chủ trương (3/3/1946), Hòa để tiến (9/3/1946), Toàn dân kháng chiến (12/12/1946), Lời kêu gọi toàn quốc kháng chiến (19/12/1946), Kháng chiến nhất định thắng lợi của Trường Chinh (8/1947).",
+                        "Mục tiêu (tr. 63): Đánh đổ thực dân Pháp xâm lược, giành độc lập, tự do, thống nhất hoàn toàn; vì nền tự do dân chủ và góp phần bảo vệ hòa bình thế giới.",
+                        "4 phương châm cơ bản (tr. 63): Toàn dân (Quân đội nhân dân làm nòng cốt; mỗi người dân là một chiến sĩ, mỗi làng xã là một pháo đài, mỗi đường phố là một mặt trận) · Toàn diện (6 lĩnh vực, quân sự là mũi nhọn quyết định) · Lâu dài (lấy thời gian chuyển hóa yếu thành mạnh, tranh thủ chớp thời cơ nhảy vọt về chất) · Dựa vào sức mình là chính (nội lực chủ yếu, tranh thủ quốc tế, độc lập tự chủ đường lối hàng đầu).",
+                        "Ý nghĩa (tr. 63–64): Ngọn cờ dẫn đường, chỉ lối động viên toàn Đảng, toàn quân, toàn dân; nhân tố quan trọng hàng đầu quyết định thắng lợi cuộc kháng chiến chống Pháp."
+                    ]
+    },
+    {
+        "id":  "essay_c5",
+        "code":  "Câu 5",
+        "shortTitle":  "Câu 5 · Đại hội XIII của Đảng (tr. 134–136)",
+        "title":  "Câu 5: Đại hội đại biểu toàn quốc lần thứ XIII của Đảng (1/2021)",
+        "pages":  "Giáo trình tr. 134–136",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "outline":  [
+                        "Thời gian, địa điểm \u0026 Chủ đề (tr. 134): 25/1–1/2/2021 tại Hà Nội; bầu Tổng Bí thư Nguyễn Phú Trọng; Chủ đề nhấn mạnh xây dựng, chỉnh đốn Đảng, khơi dậy khát vọng phát triển, phấn đấu đến giữa thế kỷ XXI trở thành nước phát triển theo định hướng XHCN.",
+                        "5 quan điểm chỉ đạo \u0026 Mục tiêu (tr. 134–135): Kiên định nền tảng tư tưởng và mục tiêu ĐLDT\u0026CNXH; phát triển KT-XH là trung tâm, xây dựng Đảng là then chốt, văn hóa là nền tảng tinh thần, QP-AN là trọng yếu thường xuyên; mục tiêu 2025 – 2030 – tầm nhìn 2045.",
+                        "6 nhiệm vụ trọng tâm \u0026 3 đột phá chiến lược (tr. 135–136): 3 đột phá gồm (1) Hoàn thiện đồng bộ thể chế phát triển; (2) Phát triển nguồn nhân lực, nhất là nhân lực chất lượng cao; (3) Xây dựng hệ thống kết cấu hạ tầng đồng bộ, hiện đại. Gắn với Nghị quyết 57-NQ/TW (22/12/2024) về đột phá KHCN, đổi mới sáng tạo và chuyển đổi số quốc gia."
+                    ]
+    }
+];
+
+const ESSAY_QUESTIONS = [
+    {
+        "uid":  "essay_c1_q1",
+        "essayId":  "essay_c1",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 1 (tr. 25–30)",
+        "source":  "essay",
+        "q":  "Theo giáo trình (tr. 25), nguyên nhân thất bại chung của các phong trào yêu nước cuối thế kỷ XIX đầu thế kỷ XX là gì?",
+        "options":  [
+                        "Thiếu đường lối chính trị đúng đắn, chưa có tổ chức vững mạnh và chưa xác định được phương pháp đấu tranh thích hợp",
+                        "Thiếu tinh thần chiến đấu quyết liệt và quy mô còn nhỏ hẹp",
+                        "Do nhân dân chưa đồng lòng ủng hộ các sĩ phu và tầng lớp trí thức yêu nước",
+                        "Do lực lượng quân đội thực dân Pháp vượt trội tuyệt đối về vũ khí hiện đại"
+                    ],
+        "ans":  0,
+        "explain":  "Trang 25 nêu rõ: các phong trào theo ngọn cờ phong kiến và dân chủ tư sản tuy diễn ra quyết liệt nhưng thất bại vì thiếu đường lối chính trị đúng đắn, chưa có tổ chức vững mạnh tập hợp toàn dân tộc và chưa tìm ra phương pháp đấu tranh thích hợp."
+    },
+    {
+        "uid":  "essay_c1_q2",
+        "essayId":  "essay_c1",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 1 (tr. 25–30)",
+        "source":  "essay",
+        "q":  "Sự kiện thế giới năm 1917 nào tác động mạnh mẽ tới nhận thức của Nguyễn Tất Thành, khiến Người từ nước Anh trở lại Pháp tìm hiểu con đường cách mạng?",
+        "options":  [
+                        "Chiến tranh thế giới thứ nhất kết thúc ở châu Âu",
+                        "Sự thành lập Quốc tế Cộng sản (Quốc tế III)",
+                        "Hội nghị hòa bình Vécxây được triệu tập tại Pháp",
+                        "Thắng lợi của Cách mạng Tháng Mười Nga"
+                    ],
+        "ans":  3,
+        "explain":  "Trang 25: Năm 1917, thắng lợi của Cách mạng Tháng Mười Nga tác động mạnh mẽ tới nhận thức của Nguyễn Tất Thành; Người từ Anh trở lại Pháp hướng về tìm hiểu con đường Cách mạng Tháng Mười và V.I.Lênin."
+    },
+    {
+        "uid":  "essay_c1_q3",
+        "essayId":  "essay_c1",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 1 (tr. 25–30)",
+        "source":  "essay",
+        "q":  "Đầu năm 1919, Nguyễn Tất Thành tham gia tổ chức chính trị nào được đánh giá là chính đảng tiến bộ nhất ở Pháp lúc bấy giờ?",
+        "options":  [
+                        "Hội Liên hiệp thuộc địa",
+                        "Đảng Cộng sản Pháp",
+                        "Đảng Xã hội Pháp",
+                        "Quốc tế Cộng sản"
+                    ],
+        "ans":  2,
+        "explain":  "Trang 25: Đầu năm 1919, Nguyễn Tất Thành gia nhập Đảng Xã hội Pháp (lúc này là chính đảng tiến bộ nhất tại Pháp), trước khi tham gia sáng lập Đảng Cộng sản Pháp vào tháng 12/1920."
+    },
+    {
+        "uid":  "essay_c1_q4",
+        "essayId":  "essay_c1",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 1 (tr. 25–30)",
+        "source":  "essay",
+        "q":  "Tháng 6-1919, lấy tên Nguyễn Ái Quốc thay mặt Hội những người An Nam yêu nước tại Pháp, Người đã gửi tới Hội nghị Vécxây văn bản nào?",
+        "options":  [
+                        "Bản án chế độ thực dân Pháp",
+                        "Yêu sách của nhân dân An Nam gồm 8 điểm đòi quyền tự do cho nhân dân Việt Nam",
+                        "Đường Cách mệnh",
+                        "Tuyên ngôn của Hội Liên hiệp thuộc địa"
+                    ],
+        "ans":  1,
+        "explain":  "Trang 25–26: Tháng 6-1919, Nguyễn Ái Quốc gửi bản Yêu sách 8 điểm tới Hội nghị Vécxây; tuy không được đáp ứng nhưng tạo tiếng vang lớn và giúp Người hiểu rõ hơn bản chất của đế quốc thực dân."
+    },
+    {
+        "uid":  "essay_c1_q5",
+        "essayId":  "essay_c1",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 1 (tr. 25–30)",
+        "source":  "essay",
+        "q":  "Tháng 7-1920, Nguyễn Ái Quốc đọc Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa của V.I.Lênin đăng trên tờ báo nào, số ra ngày nào?",
+        "options":  [
+                        "Báo Le Paria (Người cùng khổ), số ra ngày 1 và 2-7-1920",
+                        "Báo L’Humanité (Nhân đạo), số ra ngày 16 và 17-7-1920",
+                        "Báo Đời sống công nhân, số ra ngày 14 và 15-7-1920",
+                        "Báo Thanh niên, số ra ngày 21-6-1920"
+                    ],
+        "ans":  1,
+        "explain":  "Trang 26 ghi chi tiết: Tháng 7-1920, Người đọc Sơ thảo Luận cương của V.I.Lênin trên báo L’Humanité (Nhân đạo), số ra ngày 16 và 17-7-1920."
+    },
+    {
+        "uid":  "essay_c1_q6",
+        "essayId":  "essay_c1",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 1 (tr. 25–30)",
+        "source":  "essay",
+        "q":  "Sự kiện tháng 12-1920 tại Đại hội Đảng Xã hội Pháp có ý nghĩa bước ngoặt như thế nào đối với Nguyễn Ái Quốc?",
+        "options":  [
+                        "Đưa Người từ chủ nghĩa yêu nước đến với chủ nghĩa cộng sản, trở thành người cộng sản đầu tiên của dân tộc Việt Nam",
+                        "Đánh dấu việc thành lập Hội Việt Nam Cách mạng Thanh niên tại Quảng Châu",
+                        "Trực tiếp thông qua Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam",
+                        "Mở đầu phong trào Vô sản hóa đưa cán bộ vào nhà máy, hầm mỏ"
+                    ],
+        "ans":  0,
+        "explain":  "Trang 26: Tháng 12-1920, Nguyễn Ái Quốc bỏ phiếu tán thành gia nhập Quốc tế Cộng sản và tham gia sáng lập Đảng Cộng sản Pháp, đánh dấu bước ngoặt từ chủ nghĩa yêu nước đến chủ nghĩa cộng sản."
+    },
+    {
+        "uid":  "essay_c1_q7",
+        "essayId":  "essay_c1",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 1 (tr. 25–30)",
+        "source":  "essay",
+        "q":  "Trong công tác chuẩn bị về tư tưởng (1921–1922), hoạt động nào sau đây thuộc vai trò của Nguyễn Ái Quốc tại Pháp?",
+        "options":  [
+                        "Mở hơn 10 lớp huấn luyện chính trị tại đường Văn Minh, Quảng Châu",
+                        "Triệu tập Hội nghị hợp nhất các tổ chức cộng sản tại Cửu Long",
+                        "Phát động phong trào Vô sản hóa ở Kỳ bộ Bắc Kỳ",
+                        "Thành lập Hội Liên hiệp thuộc địa (1921), sáng lập báo Le Paria (Người cùng khổ) và làm Trưởng Tiểu ban Nghiên cứu về Đông Dương (1922)"
+                    ],
+        "ans":  3,
+        "explain":  "Trang 26 (phần Về tư tưởng): Giữa 1921 lập Hội Liên hiệp thuộc địa, sáng lập báo Le Paria, viết bài trên Nhân đạo, Đời sống công nhân, Tạp chí Cộng sản, Thư tín quốc tế; năm 1922 làm Trưởng Tiểu ban Nghiên cứu về Đông Dương."
+    },
+    {
+        "uid":  "essay_c1_q8",
+        "essayId":  "essay_c1",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 1 (tr. 25–30)",
+        "source":  "essay",
+        "q":  "Năm 1927, Nguyễn Ái Quốc nhấn mạnh vai trò cốt lõi của lý luận đối với Đảng cách mạng bằng hình ảnh so sánh nào?",
+        "options":  [
+                        "Đảng không có chủ nghĩa như cây không có cành lá",
+                        "Đảng muốn mạnh phải đặt quân đội đứng trên lý luận",
+                        "Đảng mà không có chủ nghĩa cũng giống như người không có trí khôn, tàu không có bàn chỉ nam",
+                        "Đảng chỉ cần dựa vào nhiệt huyết yêu nước của quần chúng là đủ"
+                    ],
+        "ans":  2,
+        "explain":  "Trang 26 trích câu nổi tiếng năm 1927 (trong Đường Cách mệnh): Đảng muốn vững phải có chủ nghĩa làm cốt; Đảng không có chủ nghĩa như người không có trí khôn, tàu không có bàn chỉ nam."
+    },
+    {
+        "uid":  "essay_c1_q9",
+        "essayId":  "essay_c1",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 1 (tr. 25–30)",
+        "source":  "essay",
+        "q":  "Trong nội dung chuẩn bị về chính trị (tr. 27), Nguyễn Ái Quốc xác định mối quan hệ giữa cách mạng giải phóng dân tộc ở thuộc địa và cách mạng vô sản ở chính quốc như thế nào?",
+        "options":  [
+                        "Cách mạng thuộc địa hoàn toàn lệ thuộc và chỉ có thể thắng lợi sau cách mạng vô sản ở chính quốc",
+                        "Hai cuộc cách mạng tách rời nhau và không có sự hỗ trợ qua lại",
+                        "Có mối quan hệ chặt chẽ, hỗ trợ nhau; cách mạng giải phóng dân tộc ở thuộc địa không phụ thuộc mà có thể thành công trước, góp phần thúc đẩy cách mạng ở chính quốc",
+                        "Cách mạng chính quốc phải tạm dừng để chờ thuộc địa giành độc lập hoàn toàn"
+                    ],
+        "ans":  2,
+        "explain":  "Trang 27: Đây là luận điểm sáng tạo nổi bật của Nguyễn Ái Quốc về tính chủ động của cách mạng thuộc địa, có thể giành thắng lợi trước và tác động trở lại thúc đẩy cách mạng vô sản ở chính quốc."
+    },
+    {
+        "uid":  "essay_c1_q10",
+        "essayId":  "essay_c1",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 1 (tr. 25–30)",
+        "source":  "essay",
+        "q":  "Về lực lượng cách mạng trong các nước nông nghiệp lạc hậu (tr. 27), Nguyễn Ái Quốc khẳng định giai cấp nào là \"gốc của cách mạng\" và ai là \"bầu bạn cách mệnh của công nông\"?",
+        "options":  [
+                        "Tư sản dân tộc là gốc; địa chủ lớn là bầu bạn",
+                        "Công nông là gốc của cách mạng; học trò, nhà buôn nhỏ, điền chủ nhỏ là bầu bạn cách mệnh của công nông",
+                        "Chỉ có giai cấp công nhân mới là lực lượng duy nhất của cách mạng",
+                        "Trí thức tiểu tư sản là gốc; công nhân và nông dân là lực lượng dự bị"
+                    ],
+        "ans":  1,
+        "explain":  "Trang 27: Xây dựng khối liên minh công nông làm động lực (\"công nông là gốc của cách mạng\"), đồng thời lôi cuốn học trò, nhà buôn nhỏ, điền chủ nhỏ làm bầu bạn vì cách mạng là việc chung của cả dân chúng."
+    },
+    {
+        "uid":  "essay_c1_q11",
+        "essayId":  "essay_c1",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 1 (tr. 25–30)",
+        "source":  "essay",
+        "q":  "Phong trào \"Vô sản hóa\" góp phần truyền bá tư tưởng vô sản, rèn luyện cán bộ được Kỳ bộ Bắc Kỳ Hội Việt Nam Cách mạng Thanh niên phát động từ ngày nào?",
+        "options":  [
+                        "Ngày 29-9-1928",
+                        "Ngày 21-6-1925",
+                        "Ngày 17-6-1929",
+                        "Ngày 3-2-1930"
+                    ],
+        "ans":  0,
+        "explain":  "Trang 27: Phong trào \"Vô sản hóa\" do Kỳ bộ Bắc Kỳ Hội Việt Nam Cách mạng Thanh niên phát động từ ngày 29-9-1928, giúp gắn kết lý luận Mác–Lênin với phong trào công nhân."
+    },
+    {
+        "uid":  "essay_c1_q12",
+        "essayId":  "essay_c1",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 1 (tr. 25–30)",
+        "source":  "essay",
+        "q":  "Về công tác chuẩn bị tổ chức tại Quảng Châu (Trung Quốc), cột mốc tháng 2-1925 và tháng 6-1925 gắn với những sự kiện nào?",
+        "options":  [
+                        "Thành lập Đảng Cộng sản Việt Nam và xuất bản báo Búa liềm",
+                        "Thành lập Đông Dương Cộng sản Đảng và An Nam Cộng sản Đảng",
+                        "Thành lập Hội Liên hiệp thuộc địa và ra mắt báo Người cùng khổ",
+                        "Lập nhóm Cộng sản đoàn từ thanh niên tích cực trong Tâm tâm xã (2/1925) và thành lập Hội Việt Nam Cách mạng Thanh niên (6/1925)"
+                    ],
+        "ans":  3,
+        "explain":  "Trang 27–28: Tháng 11-1924 đến Quảng Châu; tháng 2-1925 lập Cộng sản đoàn (làm nòng cốt); tháng 6-1925 lập Hội Việt Nam Cách mạng Thanh niên và ra báo Thanh niên ngày 21-6-1925."
+    },
+    {
+        "uid":  "essay_c1_q13",
+        "essayId":  "essay_c1",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 1 (tr. 25–30)",
+        "source":  "essay",
+        "q":  "Từ giữa năm 1925 đến tháng 4-1927, các lớp huấn luyện chính trị do Nguyễn Ái Quốc trực tiếp phụ trách tại Quảng Châu có đặc điểm nào sau đây?",
+        "options":  [
+                        "Giảng dạy bằng tiếng Pháp và không cử học viên đi đào tạo ở nước ngoài",
+                        "Chỉ mở duy nhất 1 lớp tại Hương Cảng với sự tham dự của 4 đại biểu",
+                        "Tổ chức tại Pác Bó (Cao Bằng) để chuẩn bị tổng khởi nghĩa vũ trang",
+                        "Tổ chức trên 10 lớp tại nhà số 13 và 13B đường Văn Minh; bài giảng được tập hợp xuất bản thành tác phẩm Đường Cách mệnh (1927)"
+                    ],
+        "ans":  3,
+        "explain":  "Trang 28: Hội mở trên 10 lớp tại 13 và 13B đường Văn Minh (nay là 248 và 250), cử nhiều học viên học ĐH Cộng sản phương Đông (Liên Xô) và trường Quân chính Hoàng Phố (Trung Quốc); bài giảng in thành Đường Cách mệnh (1927)."
+    },
+    {
+        "uid":  "essay_c1_q14",
+        "essayId":  "essay_c1",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 1 (tr. 25–30)",
+        "source":  "essay",
+        "q":  "Chi bộ Cộng sản đầu tiên ở Việt Nam ra đời vào thời gian và địa điểm nào?",
+        "options":  [
+                        "Tháng 6-1925 tại đường Văn Minh, Quảng Châu",
+                        "Tháng 6-1929 tại số nhà 312, phố Khâm Thiên, Hà Nội",
+                        "Tháng 3-1929 tại số nhà 5D, phố Hàm Long, Hà Nội",
+                        "Tháng 11-1929 tại Khánh Hội, Sài Gòn"
+                    ],
+        "ans":  2,
+        "explain":  "Trang 28: Tháng 3-1929, các lãnh đạo Kỳ bộ Bắc Kỳ (Trần Văn Cung, Ngô Gia Tự, Nguyễn Đức Cảnh, Trịnh Đình Cửu...) họp tại 5D Hàm Long (Hà Nội) thành lập Chi bộ Cộng sản đầu tiên ở Việt Nam."
+    },
+    {
+        "uid":  "essay_c1_q15",
+        "essayId":  "essay_c1",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 1 (tr. 25–30)",
+        "source":  "essay",
+        "q":  "Ba tổ chức cộng sản lần lượt ra đời ở Việt Nam trong năm 1929 theo đúng thời điểm và địa bàn gồm những tổ chức nào?",
+        "options":  [
+                        "Hội Việt Nam Cách mạng Thanh niên – Tân Việt Cách mạng đảng – Việt Nam Quốc dân Đảng",
+                        "Đông Dương Cộng sản Đảng (17/6/1929, Bắc Kỳ) – An Nam Cộng sản Đảng (11/1929, Nam Kỳ) – Đông Dương Cộng sản Liên đoàn (9–12/1929, Trung Kỳ)",
+                        "Cộng sản đoàn – Đảng Cộng sản Đông Dương – Đảng Lao động Việt Nam",
+                        "Đông Dương Cộng sản Đảng (3/1929) – Mặt trận Việt Minh (11/1929) – An Nam Cộng sản Đảng (1/1930)"
+                    ],
+        "ans":  1,
+        "explain":  "Trang 28–29: ĐDCSĐ thành lập 17-6-1929 tại 312 Khâm Thiên (Hà Nội), báo Búa liềm; ANCSĐ thành lập 11-1929 tại Khánh Hội (Sài Gòn); ĐDCSLĐ hình thành từ những người tiên tiến trong Tân Việt (9–12/1929)."
+    },
+    {
+        "uid":  "essay_c1_q16",
+        "essayId":  "essay_c1",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 1 (tr. 25–30)",
+        "source":  "essay",
+        "q":  "Hội nghị thành lập Đảng Cộng sản Việt Nam tại Cửu Long (Hồng Kông) diễn ra trong khoảng thời gian nào và có sự tham dự của những đại biểu tổ chức nào?",
+        "options":  [
+                        "Từ 6-1 đến 7-2-1930; gồm 2 đại biểu Đông Dương Cộng sản Đảng (Trịnh Đình Cửu, Nguyễn Đức Cảnh) và 2 đại biểu An Nam Cộng sản Đảng (Châu Văn Liêm, Nguyễn Thiệu)",
+                        "Từ 23-12-1929 đến 3-2-1930; có đủ đại biểu của cả 3 tổ chức cộng sản",
+                        "Từ 14 đến 31-10-1930; do đồng chí Trần Phú chủ trì tại Hương Cảng",
+                        "Từ 10 đến 19-5-1941; tại Pác Bó (Cao Bằng)"
+                    ],
+        "ans":  0,
+        "explain":  "Trang 29–30: Ngày 23-12-1929 Nguyễn Ái Quốc triệu tập; Hội nghị họp từ 6-1 đến 7-2-1930 với 2 đại biểu ĐDCSĐ và 2 đại biểu ANCSĐ (ĐDCSLĐ gia nhập sau vào ngày 24-2-1930)."
+    },
+    {
+        "uid":  "essay_c1_q17",
+        "essayId":  "essay_c1",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 1 (tr. 25–30)",
+        "source":  "essay",
+        "q":  "Trong 5 điểm lớn mà Nguyễn Ái Quốc nêu ra thảo luận tại Hội nghị thành lập Đảng (tr. 30), điểm đầu tiên và điểm thứ hai là gì?",
+        "options":  [
+                        "Bỏ mọi thành kiến xung đột cũ, thành thật hợp tác thống nhất các nhóm cộng sản; và định tên Đảng là Đảng Cộng sản Việt Nam",
+                        "Đổi tên thành Đảng Cộng sản Đông Dương và phát động khởi nghĩa ngay",
+                        "Tạm gác cách mạng ruộng đất và thành lập Mặt trận Việt Minh",
+                        "Bầu Ban Chấp hành Trung ương chính thức và cử đại biểu sang Liên Xô"
+                    ],
+        "ans":  0,
+        "explain":  "Trang 30 nêu 5 điểm lớn: (1) Bỏ thành kiến xung đột cũ, thành thật hợp tác; (2) Định tên Đảng là Đảng Cộng sản Việt Nam; (3) Thảo Chính cương và Điều lệ sơ lược; (4) Định kế hoạch thống nhất trong nước; (5) Cử Ban Trung ương lâm thời."
+    },
+    {
+        "uid":  "essay_c1_q18",
+        "essayId":  "essay_c1",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 1 (tr. 25–30)",
+        "source":  "essay",
+        "q":  "Hai văn kiện nào do Nguyễn Ái Quốc soạn thảo, được thông qua tại Hội nghị thành lập Đảng hợp thành Cương lĩnh chính trị đầu tiên của Đảng?",
+        "options":  [
+                        "Luận cương chính trị và Điều lệ vắn tắt",
+                        "Tuyên ngôn Đảng Cộng sản và Lời kêu gọi nhân dịp thành lập Đảng",
+                        "Đường Cách mệnh và Chương trình tóm tắt của Đảng",
+                        "Chánh cương vắn tắt của Đảng và Sách lược vắn tắt của Đảng"
+                    ],
+        "ans":  3,
+        "explain":  "Trang 30: Hội nghị thông qua 4 văn kiện (Chánh cương vắn tắt, Sách lược vắn tắt, Chương trình tóm tắt, Điều lệ vắn tắt), trong đó Chánh cương vắn tắt và Sách lược vắn tắt hợp thành Cương lĩnh chính trị đầu tiên."
+    },
+    {
+        "uid":  "essay_c1_q19",
+        "essayId":  "essay_c1",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 1 (tr. 25–30)",
+        "source":  "essay",
+        "q":  "Ngày 24-2-1930 gắn với sự kiện hoàn tất quá trình thống nhất các tổ chức cộng sản nào?",
+        "options":  [
+                        "An Nam Cộng sản Đảng xin gia nhập Đảng Cộng sản Việt Nam",
+                        "Quốc tế Cộng sản công nhận Đảng Cộng sản Việt Nam là chi bộ độc lập",
+                        "Lâm thời Chấp ủy Đảng Cộng sản Việt Nam ra Quyết nghị chấp nhận Đông Dương Cộng sản Liên đoàn gia nhập Đảng Cộng sản Việt Nam",
+                        "Ban Chấp hành Trung ương họp Hội nghị lần thứ nhất đổi tên Đảng"
+                    ],
+        "ans":  2,
+        "explain":  "Trang 30: Đến ngày 24-2-1930, việc thống nhất hoàn thành với Quyết nghị của Lâm thời Chấp ủy ĐCSVN chấp nhận Đông Dương Cộng sản Liên đoàn gia nhập ĐCSVN."
+    },
+    {
+        "uid":  "essay_c1_q20",
+        "essayId":  "essay_c1",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 1 (tr. 25–30)",
+        "source":  "essay",
+        "q":  "Ý nghĩa lịch sử cốt lõi nhất của việc thành lập Đảng Cộng sản Việt Nam (2-1930) là gì?",
+        "options":  [
+                        "Chấm dứt hoàn toàn sự đô hộ của thực dân Pháp tại Việt Nam năm 1930",
+                        "Chấm dứt sự khủng hoảng về đường lối cứu nước và giai cấp lãnh đạo, mở ra bước ngoặt vĩ đại và là nhân tố hàng đầu quyết định mọi thắng lợi của cách mạng Việt Nam",
+                        "Giúp khuynh hướng dân chủ tư sản tiếp tục phát triển song song với khuynh hướng vô sản",
+                        "Trực tiếp thành lập chính quyền Xô viết trên phạm vi toàn quốc"
+                    ],
+        "ans":  1,
+        "explain":  "Đảng ra đời là sản phẩm kết hợp chủ nghĩa Mác–Lênin với phong trào công nhân và phong trào yêu nước, chấm dứt khủng hoảng đường lối cứu nước kéo dài nhiều thập kỷ và trở thành nhân tố hàng đầu quyết định thắng lợi cách mạng Việt Nam."
+    },
+    {
+        "uid":  "essay_c2_q1",
+        "essayId":  "essay_c2",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 2 (tr. 40–42)",
+        "source":  "essay",
+        "q":  "Trong bối cảnh thế giới giai đoạn 1939–1941 (tr. 40), chuỗi mốc thời gian nào sau đây chính xác?",
+        "options":  [
+                        "9/1938 CTTG II bùng nổ → 9/1939 Đức đánh Liên Xô → 6/1941 Nhật đầu hàng",
+                        "9/1939 CTTG II bùng nổ → 6/1940 Đức tiến công Pháp → 6/1941 Đức tiến công Liên Xô",
+                        "6/1940 CTTG II bùng nổ → 9/1940 Đức đánh Pháp → 5/1941 Liên Xô chiến thắng",
+                        "9/1939 Đức đánh Liên Xô → 6/1940 Nhật vào Đông Dương → 6/1941 Pháp đầu hàng"
+                    ],
+        "ans":  1,
+        "explain":  "Trang 40 nêu rõ 3 mốc thế giới: Tháng 9-1939 Chiến tranh thế giới thứ hai bùng nổ; tháng 6-1940 Đức tiến công Pháp; tháng 6-1941 Đức tiến công Liên Xô."
+    },
+    {
+        "uid":  "essay_c2_q2",
+        "essayId":  "essay_c2",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 2 (tr. 40–42)",
+        "source":  "essay",
+        "q":  "Khi Chiến tranh thế giới thứ hai bùng nổ, thực dân Pháp đã thi hành chính sách kinh tế nào ở Đông Dương nhằm vơ vét sức người, sức của phục vụ chiến tranh?",
+        "options":  [
+                        "Chính sách “kinh tế chỉ huy”",
+                        "Chính sách khai thác thuộc địa mở cửa tự do",
+                        "Chính sách giảm tô, giảm tức cho nông dân",
+                        "Chính sách kinh tế mới (NEP)"
+                    ],
+        "ans":  0,
+        "explain":  "Trang 40: Pháp thi hành chính sách thời chiến, phát xít hóa bộ máy thống trị, đàn áp phong trào cách mạng và thực hiện chính sách “kinh tế chỉ huy” để vơ vét phục vụ chiến tranh đế quốc."
+    },
+    {
+        "uid":  "essay_c2_q3",
+        "essayId":  "essay_c2",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 2 (tr. 40–42)",
+        "source":  "essay",
+        "q":  "Từ thời điểm nào nhân dân Đông Dương phải chịu cảnh “một cổ hai tròng” dưới sự cấu kết thống trị của Pháp và Nhật?",
+        "options":  [
+                        "Tháng 9-1939",
+                        "Tháng 6-1940",
+                        "Tháng 5-1941",
+                        "Tháng 9-1940"
+                    ],
+        "ans":  3,
+        "explain":  "Trang 40: Tháng 9-1940, phát xít Nhật tiến vào Đông Dương; thực dân Pháp đầu hàng và câu kết với Nhật để thống trị, bóc lột, đẩy nhân dân Đông Dương vào cảnh “một cổ hai tròng”."
+    },
+    {
+        "uid":  "essay_c2_q4",
+        "essayId":  "essay_c2",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 2 (tr. 40–42)",
+        "source":  "essay",
+        "q":  "Ngày 29-9-1939, Trung ương Đảng gửi toàn Đảng thông báo quan trọng nhấn mạnh xu thế nào của hoàn cảnh Đông Dương?",
+        "options":  [
+                        "Hoàn cảnh Đông Dương sẽ tiến bước đến cuộc cách mạng ruộng đất triệt để",
+                        "Hoàn cảnh Đông Dương cần đẩy mạnh đấu tranh nghị trường công khai ở đô thị",
+                        "Hoàn cảnh Đông Dương sẽ tiến bước đến vấn đề dân tộc giải phóng",
+                        "Hoàn cảnh Đông Dương chưa đủ điều kiện để rút vào hoạt động bí mật"
+                    ],
+        "ans":  2,
+        "explain":  "Trang 40: Đảng kịp thời rút vào bí mật, chuyển trọng tâm công tác về nông thôn (vẫn chú trọng đô thị), và Thông báo 29-9-1939 chỉ rõ: “Hoàn cảnh Đông Dương sẽ tiến bước đến vấn đề dân tộc giải phóng”."
+    },
+    {
+        "uid":  "essay_c2_q5",
+        "essayId":  "essay_c2",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 2 (tr. 40–42)",
+        "source":  "essay",
+        "q":  "Hội nghị Ban Chấp hành Trung ương tháng 11-1939 (HNTW 6) họp ở đâu và chủ trương thành lập mặt trận nào?",
+        "options":  [
+                        "Tại Đình Bảng (Bắc Ninh); thành lập Mặt trận Việt Minh",
+                        "Tại Pác Bó (Cao Bằng); thành lập Mặt trận Dân chủ Đông Dương",
+                        "Tại Bà Điểm (Hóc Môn, Gia Định); thành lập Mặt trận dân tộc thống nhất phản đế Đông Dương",
+                        "Tại Tân Trào (Tuyên Quang); thành lập Hội Liên Việt"
+                    ],
+        "ans":  2,
+        "explain":  "Trang 40: HNTW 6 (11-1939) tại Bà Điểm (Hóc Môn, Gia Định) đặt nhiệm vụ giải phóng dân tộc lên hàng đầu và chủ trương lập Mặt trận dân tộc thống nhất phản đế Đông Dương."
+    },
+    {
+        "uid":  "essay_c2_q6",
+        "essayId":  "essay_c2",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 2 (tr. 40–42)",
+        "source":  "essay",
+        "q":  "Hạn chế còn tồn tại ở Hội nghị Ban Chấp hành Trung ương tháng 11-1940 (HNTW 7) tại Đình Bảng (Từ Sơn, Bắc Ninh) là gì?",
+        "options":  [
+                        "Không nhận diện được thực dân Pháp là kẻ thù của nhân dân Đông Dương",
+                        "Cho rằng cách mạng phản đế và cách mạng thổ địa phải tiến hành đồng thời, còn trăn trở chưa thật dứt khoát đặt giải phóng dân tộc lên hàng đầu",
+                        "Chủ trương giải tán các tổ chức quần chúng ở nông thôn",
+                        "Phủ nhận vai trò lãnh đạo của giai cấp công nhân"
+                    ],
+        "ans":  1,
+        "explain":  "Trang 40: HNTW 7 (11-1940) tại Đình Bảng cho rằng cách mạng phản đế và cách mạng thổ địa phải tiến hành đồng thời — vẫn còn trăn trở, chưa thật dứt khoát với chủ trương của HNTW 6."
+    },
+    {
+        "uid":  "essay_c2_q7",
+        "essayId":  "essay_c2",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 2 (tr. 40–42)",
+        "source":  "essay",
+        "q":  "Hội nghị lần thứ tám Ban Chấp hành Trung ương Đảng (tháng 5-1941) diễn ra tại đâu, ai chủ trì và ai được bầu làm Tổng Bí thư?",
+        "options":  [
+                        "Tại lán Khuổi Nậm, Pác Bó (Cao Bằng); Nguyễn Ái Quốc chủ trì; bầu đồng chí Trường Chinh làm Tổng Bí thư",
+                        "Tại Tân Trào (Tuyên Quang); Trường Chinh chủ trì; bầu Võ Nguyên Giáp làm Tổng Bí thư",
+                        "Tại Đình Bảng (Bắc Ninh); Nguyễn Văn Cừ chủ trì; bầu Lê Hồng Phong làm Tổng Bí thư",
+                        "Tại Bà Điểm (Gia Định); Nguyễn Ái Quốc chủ trì; bầu Trần Phú làm Tổng Bí thư"
+                    ],
+        "ans":  0,
+        "explain":  "Trang 41: Tháng 5-1941, Nguyễn Ái Quốc chủ trì HNTW 8 tại lán Khuổi Nậm, Pác Bó (Cao Bằng); Hội nghị bầu đồng chí Trường Chinh làm Tổng Bí thư."
+    },
+    {
+        "uid":  "essay_c2_q8",
+        "essayId":  "essay_c2",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 2 (tr. 40–42)",
+        "source":  "essay",
+        "q":  "Nội dung Thứ nhất của Hội nghị Trung ương 8 (5-1941) nhấn mạnh mâu thuẫn chủ yếu đòi hỏi giải quyết cấp bách là mâu thuẫn nào?",
+        "options":  [
+                        "Mâu thuẫn giữa giai cấp nông dân với giai cấp địa chủ phong kiến",
+                        "Mâu thuẫn giữa giai cấp công nhân với giai cấp tư sản dân tộc",
+                        "Mâu thuẫn nội bộ giữa thực dân Pháp và phát xít Nhật",
+                        "Mâu thuẫn giữa dân tộc Việt Nam với đế quốc phát xít Pháp–Nhật"
+                    ],
+        "ans":  3,
+        "explain":  "Trang 41 (Thứ nhất): Hội nghị nhấn mạnh mâu thuẫn chủ yếu cấp bách hàng đầu là giữa dân tộc Việt Nam với đế quốc phát xít Pháp–Nhật dưới hai tầng áp bức."
+    },
+    {
+        "uid":  "essay_c2_q9",
+        "essayId":  "essay_c2",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 2 (tr. 40–42)",
+        "source":  "essay",
+        "q":  "Trong nội dung Thứ hai (tr. 41), Hội nghị Trung ương 8 khẳng định dứt khoát chủ trương “phải thay đổi chiến lược” theo hướng nào?",
+        "options":  [
+                        "Tiến hành đồng thời hai nhiệm vụ phản đế và điền địa như nhau",
+                        "Thực hiện ngay cuộc cách mạng xã hội chủ nghĩa trên toàn Đông Dương",
+                        "Tạm gác đấu tranh chống phát xít Nhật để tập trung cải cách ruộng đất",
+                        "Chưa chủ trương làm cách mạng tư sản dân quyền mà chủ trương làm cách mạng giải phóng dân tộc — chỉ giải quyết một vấn đề cần kíp “dân tộc giải phóng”"
+                    ],
+        "ans":  3,
+        "explain":  "Trang 41 (Thứ hai): Trung ương Đảng khẳng định dứt khoát cuộc cách mạng hiện tại chỉ giải quyết một vấn đề cần kíp “dân tộc giải phóng”, chưa chủ trương làm cách mạng tư sản dân quyền mà làm cách mạng giải phóng dân tộc."
+    },
+    {
+        "uid":  "essay_c2_q10",
+        "essayId":  "essay_c2",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 2 (tr. 40–42)",
+        "source":  "essay",
+        "q":  "Để phục vụ nhiệm vụ giải phóng dân tộc, Hội nghị Trung ương 8 (5-1941) xử lý vấn đề ruộng đất như thế nào?",
+        "options":  [
+                        "Tịch thu toàn bộ ruộng đất của mọi tầng lớp địa chủ để chia cho nông dân ngay lập tức",
+                        "Giữ nguyên mọi chế độ tô tức cũ của thực dân và phong kiến",
+                        "Tiếp tục tạm gác khẩu hiệu “đánh đổ địa chủ, chia ruộng đất cho dân cày”, thay bằng tịch thu ruộng đất của đế quốc và Việt gian chia cho dân cày nghèo, chia lại ruộng công công bằng, giảm tô, giảm tức",
+                        "Xóa bỏ hoàn toàn quyền sở hữu ruộng đất tư nhân"
+                    ],
+        "ans":  2,
+        "explain":  "Trang 41 (Thứ hai): Tiếp tục tạm gác khẩu hiệu đánh đổ địa chủ chia ruộng đất, thay bằng các khẩu hiệu thiết thực: tịch thu ruộng đất đế quốc và Việt gian, chia lại ruộng công cho công bằng, giảm tô, giảm tức."
+    },
+    {
+        "uid":  "essay_c2_q11",
+        "essayId":  "essay_c2",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 2 (tr. 40–42)",
+        "source":  "essay",
+        "q":  "Nội dung Thứ ba của Hội nghị Trung ương 8 giải quyết vấn đề dân tộc trên bán đảo Đông Dương theo nguyên tắc nào?",
+        "options":  [
+                        "Gộp chung 3 nước thành một mặt trận duy nhất dưới sự chỉ đạo tập trung cứng nhắc",
+                        "Giải quyết vấn đề dân tộc trong khuôn khổ từng nước ở Đông Dương, thi hành chính sách “dân tộc tự quyết”",
+                        "Chỉ giải phóng Việt Nam trước, không phối hợp với Lào và Campuchia",
+                        "Bắt buộc 3 nước phải lập Liên bang Đông Dương sau khi giành độc lập"
+                    ],
+        "ans":  1,
+        "explain":  "Trang 41 (Thứ ba): Giải quyết vấn đề dân tộc trong khuôn khổ từng nước, thi hành chính sách “dân tộc tự quyết”; thành lập ở mỗi nước Đông Dương một mặt trận riêng đồng thời đoàn kết ba dân tộc chống kẻ thù chung."
+    },
+    {
+        "uid":  "essay_c2_q12",
+        "essayId":  "essay_c2",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 2 (tr. 40–42)",
+        "source":  "essay",
+        "q":  "Theo chính sách “dân tộc tự quyết” của HNTW 8 (tr. 41), sau khi đánh đuổi Pháp–Nhật, các dân tộc trên cõi Đông Dương sẽ lựa chọn mô hình quốc gia ra sao?",
+        "options":  [
+                        "Tổ chức thành liên bang cộng hòa dân chủ hay đứng riêng thành một quốc gia tùy ý",
+                        "Bắt buộc đứng chung trong một nhà nước đơn nhất",
+                        "Đặt dưới sự bảo hộ của một nước đồng minh chống phát xít",
+                        "Duy trì chế độ quân chủ lập hiến tại từng xứ"
+                    ],
+        "ans":  0,
+        "explain":  "Trang 41 (Thứ ba): “tổ chức thành liên bang cộng hòa dân chủ hay đứng riêng thành một quốc gia tùy ý”, “sự tự do độc lập của các dân tộc sẽ được thừa nhận và coi trọng”."
+    },
+    {
+        "uid":  "essay_c2_q13",
+        "essayId":  "essay_c2",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 2 (tr. 40–42)",
+        "source":  "essay",
+        "q":  "Trong nội dung Thứ tư (tr. 41), Hội nghị Trung ương 8 chủ trương tập hợp lực lượng dân tộc rộng rãi trong mặt trận nào và đặt tên các tổ chức quần chúng ra sao?",
+        "options":  [
+                        "Mặt trận Việt Minh; các tổ chức quần chúng đều mang tên “cứu quốc”",
+                        "Mặt trận Phản đế Đông Dương; các tổ chức quần chúng mang tên “phản đế”",
+                        "Mặt trận Dân chủ Đông Dương; các tổ chức quần chúng mang tên “ái hữu”",
+                        "Mặt trận Liên Việt; các tổ chức quần chúng mang tên “kháng chiến”"
+                    ],
+        "ans":  0,
+        "explain":  "Trang 41 (Thứ tư): Tập hợp không phân biệt thợ thuyền, dân cày, phú nông, địa chủ, tư bản bản xứ — ai có lòng yêu nước thương nòi cùng thống nhất trong Mặt trận Việt Minh; các đoàn thể mang tên “cứu quốc”."
+    },
+    {
+        "uid":  "essay_c2_q14",
+        "essayId":  "essay_c2",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 2 (tr. 40–42)",
+        "source":  "essay",
+        "q":  "Theo nội dung Thứ tư (tr. 41), tiêu chuẩn cao nhất để tập hợp các giai cấp, tầng lớp vào Mặt trận Việt Minh là gì?",
+        "options":  [
+                        "Phải thuộc giai cấp công nhân hoặc bần cố nông",
+                        "Chỉ kết nạp các đảng viên cộng sản và thanh niên trí thức",
+                        "Phải nộp hết tài sản và ruộng đất cho mặt trận",
+                        "Ai có lòng yêu nước thương nòi, không phân biệt thợ thuyền, dân cày, phú nông, địa chủ, tư bản bản xứ"
+                    ],
+        "ans":  3,
+        "explain":  "Trang 41 (Thứ tư): HNTW 8 mở rộng tối đa khối đại đoàn kết toàn dân tộc trên cơ sở lòng yêu nước thương nòi, thu góp toàn lực giành độc lập tự do cho dân tộc."
+    },
+    {
+        "uid":  "essay_c2_q15",
+        "essayId":  "essay_c2",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 2 (tr. 40–42)",
+        "source":  "essay",
+        "q":  "Nội dung Thứ năm của Hội nghị Trung ương 8 (tr. 41) xác định hình thức nhà nước sau khi cách mạng thành công là gì?",
+        "options":  [
+                        "Chính quyền Xô viết công–nông–binh",
+                        "Chính phủ Liên bang Cộng hòa Đông Dương",
+                        "Nước Việt Nam dân chủ cộng hòa theo tinh thần tân dân chủ, một hình thức nhà nước “của chung cả toàn thể dân tộc”",
+                        "Chính phủ quân chủ lập hiến cải cách"
+                    ],
+        "ans":  2,
+        "explain":  "Trang 41 (Thứ năm): Chủ trương thành lập nước Việt Nam dân chủ cộng hòa theo tinh thần tân dân chủ — nhà nước “của chung cả toàn thể dân tộc”, thay cho khẩu hiệu chính quyền Xô viết trước đây."
+    },
+    {
+        "uid":  "essay_c2_q16",
+        "essayId":  "essay_c2",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 2 (tr. 40–42)",
+        "source":  "essay",
+        "q":  "Nội dung Thứ sáu của Hội nghị Trung ương 8 (tr. 41–42) xác định nhiệm vụ trung tâm của Đảng và nhân dân trong giai đoạn mới là gì?",
+        "options":  [
+                        "Đấu tranh nghị trường kết hợp báo chí công khai",
+                        "Chuẩn bị khởi nghĩa vũ trang là nhiệm vụ trung tâm của Đảng và nhân dân",
+                        "Tiến hành cải cách ruộng đất trên cả nước",
+                        "Đàm phán ngoại giao hòa bình với phát xít Nhật"
+                    ],
+        "ans":  1,
+        "explain":  "Trang 41–42 (Thứ sáu): Xác định chuẩn bị khởi nghĩa vũ trang là nhiệm vụ trung tâm; luôn chuẩn bị sẵn sàng lực lượng, xác định điều kiện chủ quan, khách quan và dự đoán thời cơ tổng khởi nghĩa."
+    },
+    {
+        "uid":  "essay_c2_q17",
+        "essayId":  "essay_c2",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 2 (tr. 40–42)",
+        "source":  "essay",
+        "q":  "Ngoài việc xác định chuẩn bị khởi nghĩa vũ trang là nhiệm vụ trung tâm, nội dung Thứ sáu của HNTW 8 (tr. 42) còn làm rõ vấn đề quan trọng nào?",
+        "options":  [
+                        "Ban hành Hiến pháp đầu tiên của nước Việt Nam mới",
+                        "Xác định những điều kiện chủ quan, khách quan và dự đoán thời cơ tổng khởi nghĩa",
+                        "Đề ra phương châm kháng chiến toàn dân, toàn diện, lâu dài",
+                        "Quyết định đổi tên Đảng thành Đảng Lao động Việt Nam"
+                    ],
+        "ans":  1,
+        "explain":  "Trang 42 (đầu trang): Hội nghị nhấn mạnh phải luôn chuẩn bị lực lượng sẵn sàng nhằm vào cơ hội thuận tiện hơn cả để đánh quân thù, đồng thời xác định điều kiện chủ quan, khách quan và dự đoán thời cơ tổng khởi nghĩa."
+    },
+    {
+        "uid":  "essay_c2_q18",
+        "essayId":  "essay_c2",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 2 (tr. 40–42)",
+        "source":  "essay",
+        "q":  "Về mặt lý luận và lịch sử Đảng (tr. 42), Hội nghị Trung ương 8 có ý nghĩa như thế nào đối với chủ trương từ HNTW 6 (11-1939) và Luận cương chính trị (10-1930)?",
+        "options":  [
+                        "Hoàn chỉnh chủ trương chiến lược đề ra từ HNTW tháng 11-1939 và khắc phục triệt để những hạn chế của Luận cương chính trị tháng 10-1930",
+                        "Phủ nhận hoàn toàn chủ trương của HNTW 11-1939 và quay lại Luận cương 10-1930",
+                        "Bổ sung thêm nhiệm vụ cải cách ruộng đất vào Luận cương tháng 10-1930",
+                        "Chuyển sang giai đoạn xây dựng chủ nghĩa xã hội bỏ qua giai đoạn giải phóng dân tộc"
+                    ],
+        "ans":  0,
+        "explain":  "Trang 42 (Ý nghĩa): HNTW 8 đã hoàn chỉnh chủ trương chuyển hướng chiến lược từ HNTW 11-1939 và khắc phục triệt để hạn chế (nặng về đấu tranh giai cấp, chưa đặt GPDT lên hàng đầu) của Luận cương 10-1930."
+    },
+    {
+        "uid":  "essay_c2_q19",
+        "essayId":  "essay_c2",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 2 (tr. 40–42)",
+        "source":  "essay",
+        "q":  "Hội nghị Trung ương 8 (5-1941) đã khẳng định lại giá trị đúng đắn của văn kiện và hệ thống lý luận nào?",
+        "options":  [
+                        "Sách lược mặt trận dân chủ giai đoạn 1936–1939",
+                        "Nghị quyết Đại hội lần thứ I của Đảng năm 1935 tại Ma Cao",
+                        "Chương trình hành động năm 1932 của Đảng Cộng sản Đông Dương",
+                        "Đường lối cách mạng giải phóng dân tộc đúng đắn trong Cương lĩnh chính trị đầu tiên của Đảng và lý luận cách mạng giải phóng dân tộc của Nguyễn Ái Quốc"
+                    ],
+        "ans":  3,
+        "explain":  "Trang 42: HNTW 8 khẳng định lại đường lối cách mạng giải phóng dân tộc đúng đắn trong Cương lĩnh chính trị đầu tiên (2/1930) và lý luận cách mạng giải phóng dân tộc của Nguyễn Ái Quốc."
+    },
+    {
+        "uid":  "essay_c2_q20",
+        "essayId":  "essay_c2",
+        "chapter":  1,
+        "chapterKey":  "1",
+        "section":  "Tự luận · Câu 2 (tr. 40–42)",
+        "source":  "essay",
+        "q":  "Vai trò dẫn dắt thực tiễn của Hội nghị Trung ương 8 đối với toàn dân Việt Nam giai đoạn 1941–1945 được giáo trình (tr. 42) khái quát như thế nào?",
+        "options":  [
+                        "Là văn kiện kết thúc cuộc kháng chiến chống thực dân Pháp",
+                        "Là cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên CNXH",
+                        "Là ngọn cờ dẫn đường cho toàn dân Việt Nam đẩy mạnh công cuộc chuẩn bị lực lượng, tiến lên đánh Pháp, đuổi Nhật, giành độc lập tự do",
+                        "Là kế hoạch ngoại giao hòa hoãn với quân Tưởng và thực dân Pháp"
+                    ],
+        "ans":  2,
+        "explain":  "Trang 42: HNTW 8 là ngọn cờ dẫn đường cho toàn dân Việt Nam đẩy mạnh chuẩn bị lực lượng, tiến lên trong sự nghiệp đánh Pháp, đuổi Nhật, giành độc lập tự do (dẫn tới thắng lợi CMT8 1945)."
+    },
+    {
+        "uid":  "essay_c3_q1",
+        "essayId":  "essay_c3",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "section":  "Tự luận · Câu 3 (tr. 62–64)",
+        "source":  "essay",
+        "q":  "Đường lối kháng chiến chống thực dân Pháp của Đảng được hình thành, bổ sung, phát triển qua thực tiễn cách mạng Việt Nam trong khoảng thời gian nào (tr. 62)?",
+        "options":  [
+                        "Trong những năm 1941 đến 1945",
+                        "Trong những năm 1947 đến 1950",
+                        "Trong những năm 1945 đến 1947",
+                        "Trong những năm 1951 đến 1954"
+                    ],
+        "ans":  2,
+        "explain":  "Trang 62: Đường lối kháng chiến chống thực dân Pháp của Đảng được hình thành, bổ sung, phát triển qua thực tiễn cách mạng Việt Nam trong những năm 1945 đến 1947."
+    },
+    {
+        "uid":  "essay_c3_q2",
+        "essayId":  "essay_c3",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "section":  "Tự luận · Câu 3 (tr. 62–64)",
+        "source":  "essay",
+        "q":  "Nội dung cốt lõi bao trùm của đường lối kháng chiến chống thực dân Pháp (1945–1947) được khái quát như thế nào (tr. 62)?",
+        "options":  [
+                        "Dựa vào viện trợ quốc tế là chính, đánh nhanh thắng nhanh bằng quân chủ lực",
+                        "Dựa trên sức mạnh toàn dân, tiến hành kháng chiến toàn dân, toàn diện, lâu dài và dựa vào sức mình là chính",
+                        "Chỉ tập trung đấu tranh ngoại giao và chính trị để buộc Pháp rút quân",
+                        "Kháng chiến cục bộ tại các thành phố lớn kết hợp bãi công"
+                    ],
+        "ans":  1,
+        "explain":  "Trang 62: Nội dung cơ bản của đường lối là dựa trên sức mạnh toàn dân, tiến hành kháng chiến toàn dân, toàn diện, lâu dài và dựa vào sức mình là chính."
+    },
+    {
+        "uid":  "essay_c3_q3",
+        "essayId":  "essay_c3",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "section":  "Tự luận · Câu 3 (tr. 62–64)",
+        "source":  "essay",
+        "q":  "Văn kiện mở đầu trong 6 văn bản tập trung thể hiện đường lối kháng chiến chống Pháp (tr. 63) được ban hành vào ngày 25-11-1945 là văn bản nào?",
+        "options":  [
+                        "Chỉ thị Kháng chiến kiến quốc",
+                        "Chỉ thị Tình hình và chủ trương",
+                        "Chỉ thị Hòa để tiến",
+                        "Chỉ thị Toàn dân kháng chiến"
+                    ],
+        "ans":  0,
+        "explain":  "Trang 63 liệt kê 6 văn bản theo trình tự thời gian, mở đầu là Chỉ thị Kháng chiến kiến quốc (25-11-1945)."
+    },
+    {
+        "uid":  "essay_c3_q4",
+        "essayId":  "essay_c3",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "section":  "Tự luận · Câu 3 (tr. 62–64)",
+        "source":  "essay",
+        "q":  "Hai chỉ thị của Đảng ban hành trong tháng 3-1946 góp phần hình thành đường lối kháng chiến chống Pháp là những văn bản nào?",
+        "options":  [
+                        "Chỉ thị Kháng chiến kiến quốc (3-3-1946) và Toàn dân kháng chiến (9-3-1946)",
+                        "Lời kêu gọi toàn quốc kháng chiến (3-3-1946) và Kháng chiến nhất định thắng lợi (9-3-1946)",
+                        "Hiệp định Sơ bộ (6-3-1946) và Tạm ước (14-9-1946)",
+                        "Chỉ thị Tình hình và chủ trương (3-3-1946) và Chỉ thị Hòa để tiến (9-3-1946)"
+                    ],
+        "ans":  3,
+        "explain":  "Trang 63: Hai văn bản tháng 3-1946 gồm Chỉ thị Tình hình và chủ trương (3-3-1946) và Chỉ thị Hòa để tiến (9-3-1946)."
+    },
+    {
+        "uid":  "essay_c3_q5",
+        "essayId":  "essay_c3",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "section":  "Tự luận · Câu 3 (tr. 62–64)",
+        "source":  "essay",
+        "q":  "Ba văn kiện đỉnh cao hoàn chỉnh đường lối kháng chiến chống Pháp vào cuối năm 1946 – năm 1947 gồm những văn bản nào?",
+        "options":  [
+                        "Hiệp định Giơnevơ, Nghị quyết TW 15, Chỉ thị Hòa để tiến",
+                        "Báo cáo Chính trị Đại hội II (1951), Chính cương Đảng Lao động Việt Nam, Luật Cải cách ruộng đất",
+                        "Chỉ thị Nhật–Pháp bắn nhau (12-3-1945), Quân lệnh số 1, Tuyên ngôn Độc lập",
+                        "Chỉ thị Toàn dân kháng chiến (12-12-1946), Lời kêu gọi toàn quốc kháng chiến của Hồ Chí Minh (19-12-1946), tác phẩm Kháng chiến nhất định thắng lợi của Trường Chinh (8-1947)"
+                    ],
+        "ans":  3,
+        "explain":  "Trang 63: Cùng với 3 chỉ thị trước đó, bộ 3 văn kiện cuối 1946 – 8/1947 đã hoàn thiện toàn diện hệ thống đường lối kháng chiến chống thực dân Pháp."
+    },
+    {
+        "uid":  "essay_c3_q6",
+        "essayId":  "essay_c3",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "section":  "Tự luận · Câu 3 (tr. 62–64)",
+        "source":  "essay",
+        "q":  "Tác phẩm “Kháng chiến nhất định thắng lợi” (8-1947) là của tác giả nào?",
+        "options":  [
+                        "Chủ tịch Hồ Chí Minh",
+                        "Đại tướng Võ Nguyên Giáp",
+                        "Đồng chí Tổng Bí thư Trường Chinh",
+                        "Đồng chí Phạm Văn Đồng"
+                    ],
+        "ans":  2,
+        "explain":  "Trang 63: Tác phẩm Kháng chiến nhất định thắng lợi (8-1947) do đồng chí Tổng Bí thư Trường Chinh viết, giải thích sâu sắc nội dung đường lối kháng chiến của Đảng."
+    },
+    {
+        "uid":  "essay_c3_q7",
+        "essayId":  "essay_c3",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "section":  "Tự luận · Câu 3 (tr. 62–64)",
+        "source":  "essay",
+        "q":  "Mục tiêu (mục đích) của cuộc kháng chiến chống thực dân Pháp được xác định trong giáo trình (tr. 63) là gì?",
+        "options":  [
+                        "Chỉ đòi quyền tự trị trong khuôn khổ Liên hiệp Pháp",
+                        "Đánh đổ thực dân Pháp xâm lược, giành nền độc lập, tự do, thống nhất hoàn toàn; vì nền tự do dân chủ và góp phần bảo vệ hòa bình thế giới",
+                        "Giành lại miền Bắc Việt Nam và tạm chia cắt lâu dài hai miền",
+                        "Hoàn thành ngay công nghiệp hóa xã hội chủ nghĩa trong chiến tranh"
+                    ],
+        "ans":  1,
+        "explain":  "Trang 63: Mục tiêu của cuộc kháng chiến là đánh đổ thực dân Pháp xâm lược, giành độc lập, tự do, thống nhất hoàn toàn; vì tự do dân chủ và góp phần bảo vệ hòa bình thế giới."
+    },
+    {
+        "uid":  "essay_c3_q8",
+        "essayId":  "essay_c3",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "section":  "Tự luận · Câu 3 (tr. 62–64)",
+        "source":  "essay",
+        "q":  "Phương châm “Kháng chiến toàn dân” (tr. 63) huy động sức mạnh của toàn dân theo tinh thần nào?",
+        "options":  [
+                        "Đem toàn bộ sức dân, tài dân, lực dân; đánh địch mọi nơi, mọi lúc: “mỗi người dân là một chiến sĩ, mỗi làng xã là một pháo đài, mỗi đường phố là một mặt trận”",
+                        "Chỉ huy động thanh niên nhập ngũ vào bộ đội chủ lực",
+                        "Tập trung dân cư vào các khu đô thị lớn để dễ bảo vệ",
+                        "Phân công riêng giai cấp công nhân chiến đấu ở tiền tuyến"
+                    ],
+        "ans":  0,
+        "explain":  "Trang 63: Kháng chiến toàn dân huy động sức dân, tài dân, lực dân, xây dựng đồng thuận nhất trí của cả nước, đánh địch ở mọi nơi mọi lúc."
+    },
+    {
+        "uid":  "essay_c3_q9",
+        "essayId":  "essay_c3",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "section":  "Tự luận · Câu 3 (tr. 62–64)",
+        "source":  "essay",
+        "q":  "Trong phương châm “Kháng chiến toàn dân” (tr. 63), lực lượng nào giữ vai trò làm nòng cốt cho toàn dân đánh giặc?",
+        "options":  [
+                        "Quân đội nhân dân",
+                        "Lực lượng công an nhân dân",
+                        "Lực lượng thanh niên xung phong",
+                        "Các đoàn thể cứu quốc ở địa phương"
+                    ],
+        "ans":  0,
+        "explain":  "Trang 63 khẳng định rõ: Trong kháng chiến toàn dân, Quân đội nhân dân làm nòng cốt cho toàn dân đánh giặc."
+    },
+    {
+        "uid":  "essay_c3_q10",
+        "essayId":  "essay_c3",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "section":  "Tự luận · Câu 3 (tr. 62–64)",
+        "source":  "essay",
+        "q":  "Phương châm “Kháng chiến toàn diện” (tr. 63) là đánh địch trên những lĩnh vực nào?",
+        "options":  [
+                        "Chỉ trên hai lĩnh vực quân sự và ngoại giao",
+                        "Chính trị, báo chí và đấu tranh nghị trường",
+                        "Quân sự, công nghiệp nặng và tài chính ngân hàng",
+                        "Quân sự, chính trị, kinh tế, văn hóa, tư tưởng, ngoại giao"
+                    ],
+        "ans":  3,
+        "explain":  "Trang 63: Kháng chiến toàn diện là đánh địch trên 6 lĩnh vực: quân sự, chính trị, kinh tế, văn hóa, tư tưởng, ngoại giao."
+    },
+    {
+        "uid":  "essay_c3_q11",
+        "essayId":  "essay_c3",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "section":  "Tự luận · Câu 3 (tr. 62–64)",
+        "source":  "essay",
+        "q":  "Trong 6 mặt trận của phương châm “Kháng chiến toàn diện” (tr. 63), mặt trận nào giữ vai trò mũi nhọn, mang tính quyết định?",
+        "options":  [
+                        "Mặt trận ngoại giao",
+                        "Mặt trận kinh tế",
+                        "Mặt trận quân sự, đấu tranh vũ trang",
+                        "Mặt trận văn hóa, tư tưởng"
+                    ],
+        "ans":  2,
+        "explain":  "Trang 63: Trong kháng chiến toàn diện, mặt trận quân sự, đấu tranh vũ trang giữ vai trò mũi nhọn, mang tính quyết định."
+    },
+    {
+        "uid":  "essay_c3_q12",
+        "essayId":  "essay_c3",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "section":  "Tự luận · Câu 3 (tr. 62–64)",
+        "source":  "essay",
+        "q":  "Vì sao đường lối kháng chiến xác định phải tiến hành “Kháng chiến toàn diện” (tr. 63)?",
+        "options":  [
+                        "Để tránh phải tổ chức đấu tranh vũ trang trên chiến trường chính",
+                        "Để động viên và phát huy mọi tiềm năng, sức mạnh dân tộc, mọi nguồn lực vật chất, tinh thần trong nhân dân phục vụ kháng chiến thắng lợi",
+                        "Để phân tán nguồn lực của ta sang các nước láng giềng",
+                        "Để đáp ứng yêu cầu tạm hoãn chiến của thực dân Pháp"
+                    ],
+        "ans":  1,
+        "explain":  "Trang 63: Đánh địch trên mọi lĩnh vực giúp động viên và phát huy tối đa mọi tiềm năng, nguồn lực vật chất, tinh thần trong nhân dân phục vụ kháng chiến thắng lợi."
+    },
+    {
+        "uid":  "essay_c3_q13",
+        "essayId":  "essay_c3",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "section":  "Tự luận · Câu 3 (tr. 62–64)",
+        "source":  "essay",
+        "q":  "Phương châm “Kháng chiến lâu dài” (tr. 63) được xác định có vị trí gì trong đường lối của Đảng?",
+        "options":  [
+                        "Là biện pháp tình thế ngắn hạn trong năm 1946",
+                        "Là tư tưởng chỉ đạo chiến lược của Đảng",
+                        "Là sách lược riêng cho mặt trận ngoại giao",
+                        "Là kế hoạch tạm thời chờ viện trợ từ bên ngoài"
+                    ],
+        "ans":  1,
+        "explain":  "Trang 63 khẳng định ngay câu mở đầu: “Kháng chiến lâu dài là tư tưởng chỉ đạo chiến lược của Đảng”."
+    },
+    {
+        "uid":  "essay_c3_q14",
+        "essayId":  "essay_c3",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "section":  "Tự luận · Câu 3 (tr. 62–64)",
+        "source":  "essay",
+        "q":  "Bản chất của “trường kỳ kháng chiến” trong việc làm chuyển biến so sánh lực lượng (tr. 63) là gì?",
+        "options":  [
+                        "Vừa đánh tiêu hao lực lượng địch vừa xây dựng, phát triển lực lượng ta; lấy thời gian là lực lượng vật chất để chuyển hóa yếu thành mạnh",
+                        "Phòng ngự thụ động, tránh mọi cuộc giao chiến với địch",
+                        "Chờ cho đến khi địch tự rút quân vì khủng hoảng nội bộ",
+                        "Dồn toàn lực đánh một trận quyết chiến ngay từ đầu năm 1947"
+                    ],
+        "ans":  0,
+        "explain":  "Trang 63: Trường kỳ kháng chiến là quá trình vừa đánh tiêu hao địch vừa phát triển lực lượng ta, từng bước chuyển biến so sánh lực lượng có lợi cho ta, lấy thời gian là lực lượng vật chất để chuyển hóa yếu thành mạnh."
+    },
+    {
+        "uid":  "essay_c3_q15",
+        "essayId":  "essay_c3",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "section":  "Tự luận · Câu 3 (tr. 62–64)",
+        "source":  "essay",
+        "q":  "Hiểu đúng về “Kháng chiến lâu dài” theo giáo trình (tr. 63) KHÔNG bao hàm ý nào sau đây?",
+        "options":  [
+                        "Từng bước làm chuyển biến so sánh lực lượng trên chiến trường có lợi cho ta",
+                        "Luôn tranh thủ, chớp thời cơ thúc đẩy cuộc kháng chiến có bước nhảy vọt về chất",
+                        "Thắng từng bước để đi đến thắng lợi cuối cùng",
+                        "Kéo dài cuộc kháng chiến vô thời hạn càng lâu càng tốt"
+                    ],
+        "ans":  3,
+        "explain":  "Trang 63 lưu ý rất rõ: Kháng chiến lâu dài KHÔNG có nghĩa là kéo dài vô thời hạn mà phải luôn tranh thủ, chớp thời cơ tạo bước nhảy vọt về chất, thắng từng bước tới thắng lợi cuối cùng."
+    },
+    {
+        "uid":  "essay_c3_q16",
+        "essayId":  "essay_c3",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "section":  "Tự luận · Câu 3 (tr. 62–64)",
+        "source":  "essay",
+        "q":  "Phương châm “Kháng chiến dựa vào sức mình là chính” (tr. 63) xác định chỗ dựa và nguồn lực chủ yếu của cuộc chiến tranh nhân dân là gì?",
+        "options":  [
+                        "Nguồn viện trợ vũ khí hiện đại từ các nước lớn",
+                        "Nguồn dự trữ ngoại tệ và tài chính từ nước ngoài",
+                        "Nguồn nội lực của dân tộc, phát huy nguồn sức mạnh vật chất, tinh thần vốn có trong nhân dân ta",
+                        "Sự ủng hộ của nghị viện và các đảng phái tại Pháp"
+                    ],
+        "ans":  2,
+        "explain":  "Trang 63: Phải lấy nguồn nội lực của dân tộc, phát huy sức mạnh vật chất, tinh thần vốn có trong nhân dân ta làm chỗ dựa chủ yếu, nguồn lực chủ yếu của cuộc chiến tranh nhân dân."
+    },
+    {
+        "uid":  "essay_c3_q17",
+        "essayId":  "essay_c3",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "section":  "Tự luận · Câu 3 (tr. 62–64)",
+        "source":  "essay",
+        "q":  "Trong phương châm “Kháng chiến dựa vào sức mình là chính”, Đảng giải quyết mối quan hệ giữa nội lực và sự giúp đỡ quốc tế như thế nào (tr. 63)?",
+        "options":  [
+                        "Từ chối hoàn toàn mọi sự giúp đỡ của quốc tế để giữ độc lập",
+                        "Lấy viện trợ quốc tế là quyết định, nội lực là bổ sung",
+                        "Trên cơ sở phát huy nội lực, tìm kiếm và phát huy cao độ, hiệu quả sự ủng hộ, giúp đỡ tinh thần và vật chất của quốc tế khi có điều kiện",
+                        "Chỉ nhận hỗ trợ tinh thần, không nhận hỗ trợ vật chất"
+                    ],
+        "ans":  2,
+        "explain":  "Trang 63: Dựa vào sức mình là chính không có nghĩa là biệt lập; trên cơ sở phát huy nội lực, ta tích cực tranh thủ và phát huy hiệu quả sự ủng hộ tinh thần và vật chất của quốc tế khi có điều kiện."
+    },
+    {
+        "uid":  "essay_c3_q18",
+        "essayId":  "essay_c3",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "section":  "Tự luận · Câu 3 (tr. 62–64)",
+        "source":  "essay",
+        "q":  "Theo phương châm “Kháng chiến dựa vào sức mình là chính” (tr. 63), yếu tố nào được coi là quan trọng hàng đầu?",
+        "options":  [
+                        "Cơ giới hóa toàn bộ quân đội",
+                        "Độc lập, tự chủ về đường lối",
+                        "Ký kết liên minh quân sự với nhiều nước",
+                        "Tập trung sản xuất công nghiệp nặng"
+                    ],
+        "ans":  1,
+        "explain":  "Trang 63 chốt rõ câu cuối của phương châm thứ tư: “Lấy độc lập, tự chủ về đường lối là yếu tố quan trọng hàng đầu”."
+    },
+    {
+        "uid":  "essay_c3_q19",
+        "essayId":  "essay_c3",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "section":  "Tự luận · Câu 3 (tr. 62–64)",
+        "source":  "essay",
+        "q":  "Ý nghĩa đầu tiên của Lời kêu gọi toàn quốc kháng chiến và đường lối kháng chiến của Đảng (cuối tr. 63 – đầu tr. 64) là gì?",
+        "options":  [
+                        "Trở thành ngọn cờ dẫn đường, chỉ lối, động viên toàn Đảng, toàn quân, toàn dân ta tiến lên",
+                        "Buộc thực dân Pháp ký ngay Hiệp định Giơnevơ chấm dứt chiến tranh",
+                        "Đánh dấu hoàn thành cải cách ruộng đất ở vùng tự do",
+                        "Mở ra thời kỳ đổi mới kinh tế thị trường định hướng XHCN"
+                    ],
+        "ans":  0,
+        "explain":  "Trang 63–64: Lời kêu gọi toàn quốc kháng chiến và đường lối kháng chiến trở thành ngọn cờ dẫn đường, chỉ lối, động viên toàn Đảng, toàn quân, toàn dân tiến lên."
+    },
+    {
+        "uid":  "essay_c3_q20",
+        "essayId":  "essay_c3",
+        "chapter":  2,
+        "chapterKey":  "2",
+        "section":  "Tự luận · Câu 3 (tr. 62–64)",
+        "source":  "essay",
+        "q":  "Đánh giá tổng quát về vai trò quyết định của đường lối kháng chiến chống thực dân Pháp (đầu tr. 64) khẳng định điều gì?",
+        "options":  [
+                        "Chỉ có tác dụng trong giai đoạn 60 ngày đêm ở Hà Nội",
+                        "Là văn kiện tạm thời được thay thế hoàn toàn sau chiến dịch Việt Bắc 1947",
+                        "Chủ yếu phục vụ công tác tuyên truyền đối ngoại",
+                        "Được nhân dân ủng hộ, hưởng ứng trong suốt quá trình kháng chiến và trở thành một nhân tố quan trọng hàng đầu quyết định thắng lợi của cuộc kháng chiến chống Pháp xâm lược"
+                    ],
+        "ans":  3,
+        "explain":  "Trang 64: Đường lối đúng đắn, sáng tạo đó được toàn dân ủng hộ, hưởng ứng suốt quá trình kháng chiến và là nhân tố quan trọng hàng đầu quyết định thắng lợi chống thực dân Pháp xâm lược."
+    },
+    {
+        "uid":  "essay_c5_q1",
+        "essayId":  "essay_c5",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "section":  "Tự luận · Câu 5 (tr. 134–136)",
+        "source":  "essay",
+        "q":  "Đại hội đại biểu toàn quốc lần thứ XIII của Đảng diễn ra vào thời gian, địa điểm nào và bầu ai làm Tổng Bí thư (tr. 134)?",
+        "options":  [
+                        "Từ 21 đến 28-1-2016 tại Hà Nội; bầu đồng chí Nguyễn Phú Trọng",
+                        "Từ 19 đến 25-2-2026 tại Hà Nội; bầu đồng chí Tô Lâm",
+                        "Từ 12 đến 19-1-2011 tại Hà Nội; bầu đồng chí Nông Đức Mạnh",
+                        "Từ 25-1 đến 1-2-2021 tại Hà Nội; bầu đồng chí Nguyễn Phú Trọng làm Tổng Bí thư"
+                    ],
+        "ans":  3,
+        "explain":  "Trang 134: Đại hội XIII diễn ra từ ngày 25-1 đến 1-2-2021 tại Hà Nội và bầu đồng chí Nguyễn Phú Trọng tiếp tục làm Tổng Bí thư."
+    },
+    {
+        "uid":  "essay_c5_q2",
+        "essayId":  "essay_c5",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "section":  "Tự luận · Câu 5 (tr. 134–136)",
+        "source":  "essay",
+        "q":  "Điểm nhấn mới nổi bật trong Chủ đề Đại hội XIII (tr. 134) hướng tới tầm nhìn giữa thế kỷ XXI là gì?",
+        "options":  [
+                        "Đưa nước ta cơ bản ra khỏi khủng hoảng kinh tế – xã hội",
+                        "Chuyển từ kinh tế bao cấp sang thực hiện 3 chương trình kinh tế lớn",
+                        "Khơi dậy khát vọng phát triển đất nước, phát huy ý chí, sức mạnh đại đoàn kết toàn dân tộc kết hợp sức mạnh thời đại; phấn đấu đến giữa thế kỷ XXI nước ta trở thành nước phát triển, theo định hướng XHCN",
+                        "Hoàn thành căn bản quá trình công nghiệp hóa vào năm 2020"
+                    ],
+        "ans":  2,
+        "explain":  "Trang 134: Chủ đề ĐH XIII nổi bật với mục tiêu khơi dậy khát vọng phát triển đất nước phồn vinh, hạnh phúc, phấn đấu đến giữa thế kỷ XXI trở thành nước phát triển theo định hướng XHCN."
+    },
+    {
+        "uid":  "essay_c5_q3",
+        "essayId":  "essay_c5",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "section":  "Tự luận · Câu 5 (tr. 134–136)",
+        "source":  "essay",
+        "q":  "Đại hội XIII đã tiến hành tổng kết thực tiễn gắn với các mốc thời gian lịch sử nào?",
+        "options":  [
+                        "Tổng kết 20 năm đổi mới và 15 năm thực hiện Cương lĩnh 1991",
+                        "Tổng kết Nghị quyết ĐH XII gắn với 35 năm đổi mới, 30 năm thực hiện Cương lĩnh 1991, 10 năm thực hiện Cương lĩnh (bổ sung, phát triển năm 2011) và Chiến lược KT-XH 2011–2020",
+                        "Tổng kết 40 năm đổi mới và chuẩn bị tầm nhìn đến năm 2060",
+                        "Tổng kết 10 năm đổi mới và 5 năm gia nhập WTO"
+                    ],
+        "ans":  1,
+        "explain":  "Slide Chương 3 \u0026 trang 134: ĐH XIII tổng kết nhiệm kỳ ĐH XII, 35 năm đổi mới (1986–2021), 30 năm Cương lĩnh 1991, 10 năm Cương lĩnh 2011, và đề ra phương hướng 2021–2025, mục tiêu 2030, tầm nhìn 2045."
+    },
+    {
+        "uid":  "essay_c5_q4",
+        "essayId":  "essay_c5",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "section":  "Tự luận · Câu 5 (tr. 134–136)",
+        "source":  "essay",
+        "q":  "Đại hội XIII xác định bao nhiêu quan điểm chỉ đạo, bao nhiêu nhiệm vụ trọng tâm và bao nhiêu đột phá chiến lược (tr. 134–136)?",
+        "options":  [
+                        "5 quan điểm chỉ đạo, 6 nhiệm vụ trọng tâm, 3 đột phá chiến lược",
+                        "4 quan điểm chỉ đạo, 5 nhiệm vụ trọng tâm, 2 đột phá chiến lược",
+                        "6 quan điểm chỉ đạo, 8 nhiệm vụ trọng tâm, 4 đột phá chiến lược",
+                        "3 quan điểm chỉ đạo, 6 nhiệm vụ trọng tâm, 5 đột phá chiến lược"
+                    ],
+        "ans":  0,
+        "explain":  "Trang 134–136 (và slide Chương 3): Bộ số kinh điển cần nhớ của Đại hội XIII là: 5 quan điểm chỉ đạo — 6 nhiệm vụ trọng tâm — 3 đột phá chiến lược."
+    },
+    {
+        "uid":  "essay_c5_q5",
+        "essayId":  "essay_c5",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "section":  "Tự luận · Câu 5 (tr. 134–136)",
+        "source":  "essay",
+        "q":  "Quan điểm chỉ đạo thứ (1) của Đại hội XIII (tr. 134) khẳng định nguyên tắc kiên định nào?",
+        "options":  [
+                        "Kiên định và vận dụng, phát triển sáng tạo chủ nghĩa Mác–Lênin, tư tưởng Hồ Chí Minh; kiên định mục tiêu độc lập dân tộc và CNXH; kiên định đường lối đổi mới và các nguyên tắc xây dựng Đảng",
+                        "Chỉ kiên định phát triển kinh tế thị trường tự do, điều chỉnh linh hoạt mục tiêu CNXH",
+                        "Thay thế nguyên tắc tập trung dân chủ bằng cơ chế đa nguyên chính trị",
+                        "Kiên định mô hình kinh tế kế hoạch hóa tập trung"
+                    ],
+        "ans":  0,
+        "explain":  "Trang 134: Quan điểm (1) nêu rõ “4 kiên định” mang tính nguyên tắc sống còn đối với Đảng và chế độ: nền tảng tư tưởng (CN Mác–Lênin, TTHCM), mục tiêu ĐLDT\u0026CNXH, đường lối đổi mới, nguyên tắc xây dựng Đảng."
+    },
+    {
+        "uid":  "essay_c5_q6",
+        "essayId":  "essay_c5",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "section":  "Tự luận · Câu 5 (tr. 134–136)",
+        "source":  "essay",
+        "q":  "Trong Quan điểm chỉ đạo thứ (2) của Đại hội XIII (tr. 135), vị trí của 4 trụ cột: Phát triển KT-XH, Xây dựng Đảng, Phát triển văn hóa, Bảo đảm QP-AN được xác định chính xác như thế nào?",
+        "options":  [
+                        "KT-XH là then chốt; Xây dựng Đảng là trung tâm; Văn hóa là thường xuyên; QP-AN là nền tảng tinh thần",
+                        "Xây dựng Đảng là nền tảng tinh thần; KT-XH là trọng yếu; Văn hóa là trung tâm; QP-AN là then chốt",
+                        "QP-AN là trung tâm; Văn hóa là then chốt; KT-XH là trọng yếu; Xây dựng Đảng là bổ trợ",
+                        "Phát triển KT-XH là trung tâm; Xây dựng Đảng là then chốt; Phát triển văn hóa là nền tảng tinh thần; Bảo đảm QP-AN là trọng yếu, thường xuyên"
+                    ],
+        "ans":  3,
+        "explain":  "Trang 135: Công thức chuẩn trong Quan điểm (2): KT-XH là trung tâm; Xây dựng Đảng là then chốt; Văn hóa là nền tảng tinh thần; Quốc phòng, an ninh là trọng yếu, thường xuyên."
+    },
+    {
+        "uid":  "essay_c5_q7",
+        "essayId":  "essay_c5",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "section":  "Tự luận · Câu 5 (tr. 134–136)",
+        "source":  "essay",
+        "q":  "Cũng trong Quan điểm chỉ đạo thứ (2) (tr. 135), nguyên tắc tối thượng trong quan hệ quốc tế và hội nhập của Việt Nam là gì?",
+        "options":  [
+                        "Ưu tiên lợi ích kinh tế trước mắt bằng mọi giá",
+                        "Chỉ hợp tác với các nước có cùng chế độ chính trị",
+                        "Bảo đảm cao nhất lợi ích quốc gia – dân tộc trên cơ sở các nguyên tắc cơ bản của Hiến chương Liên hợp quốc và luật pháp quốc tế, bình đẳng, hợp tác, cùng có lợi",
+                        "Đứng ngoài các hiệp định thương mại tự do thế hệ mới"
+                    ],
+        "ans":  2,
+        "explain":  "Trang 135: Bảo đảm cao nhất lợi ích quốc gia – dân tộc trên cơ sở các nguyên tắc cơ bản của Hiến chương LHQ và luật pháp quốc tế, bình đẳng, hợp tác, cùng có lợi."
+    },
+    {
+        "uid":  "essay_c5_q8",
+        "essayId":  "essay_c5",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "section":  "Tự luận · Câu 5 (tr. 134–136)",
+        "source":  "essay",
+        "q":  "Quan điểm chỉ đạo thứ (3) của Đại hội XIII (tr. 135) nhấn mạnh yếu tố động lực tinh thần nào?",
+        "options":  [
+                        "Phát triển kinh tế tập thể làm thành phần duy nhất",
+                        "Khơi dậy mạnh mẽ tinh thần yêu nước, ý chí tự cường dân tộc, sức mạnh đại đoàn kết toàn dân tộc và khát vọng phát triển đất nước phồn vinh, hạnh phúc",
+                        "Tập trung viện trợ nước ngoài làm động lực tinh thần chủ yếu",
+                        "Hạn chế hội nhập văn hóa quốc tế để giữ nguyên trạng"
+                    ],
+        "ans":  1,
+        "explain":  "Trang 135: Quan điểm (3) đề cao tinh thần yêu nước, ý chí tự cường, đại đoàn kết, khát vọng đất nước phồn vinh, hạnh phúc, phát huy dân chủ XHCN và sức mạnh văn hóa, con người Việt Nam."
+    },
+    {
+        "uid":  "essay_c5_q9",
+        "essayId":  "essay_c5",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "section":  "Tự luận · Câu 5 (tr. 134–136)",
+        "source":  "essay",
+        "q":  "Quan điểm chỉ đạo thứ (4) và thứ (5) của Đại hội XIII (tr. 135) tập trung vào hai nội dung lớn nào?",
+        "options":  [
+                        "Cải cách ruộng đất và xây dựng hợp tác xã bậc cao",
+                        "Kết hợp sức mạnh dân tộc với sức mạnh thời đại, chủ động tích cực hội nhập (4); và xây dựng, chỉnh đốn Đảng, hệ thống chính trị tinh gọn, hiệu lực, hiệu quả, đội ngũ cán bộ cấp chiến lược ngang tầm nhiệm vụ (5)",
+                        "Xóa bỏ kinh tế tư nhân và bao cấp giá – lương – tiền",
+                        "Tập trung toàn bộ nguồn lực vào nông nghiệp thuần túy"
+                    ],
+        "ans":  1,
+        "explain":  "Trang 135: Quan điểm (4) nhấn mạnh kết hợp sức mạnh dân tộc với sức mạnh thời đại, độc lập tự chủ và hội nhập hiệu quả; Quan điểm (5) nhấn mạnh xây dựng Đảng và hệ thống chính trị tinh gọn, đội ngũ cán bộ nhất là cấp chiến lược và người đứng đầu."
+    },
+    {
+        "uid":  "essay_c5_q10",
+        "essayId":  "essay_c5",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "section":  "Tự luận · Câu 5 (tr. 134–136)",
+        "source":  "essay",
+        "q":  "Theo mục tiêu phát triển đất nước gắn với các dấu mốc lịch sử của Đại hội XIII, mục tiêu đến năm 2025 (50 năm thống nhất đất nước) là gì?",
+        "options":  [
+                        "Là nước đang phát triển, có công nghiệp theo hướng hiện đại, vượt qua mức thu nhập trung bình thấp",
+                        "Trở thành nước phát triển, thu nhập cao",
+                        "Là nước đang phát triển, có công nghiệp hiện đại, thu nhập trung bình cao",
+                        "Cơ bản hoàn thành công nghiệp hóa nông nghiệp"
+                    ],
+        "ans":  0,
+        "explain":  "Ba mốc cụ thể của ĐH XIII: 2025 — nước đang phát triển có CN theo hướng hiện đại, vượt thu nhập trung bình thấp; 2030 — CN hiện đại, thu nhập trung bình cao; 2045 — nước phát triển, thu nhập cao."
+    },
+    {
+        "uid":  "essay_c5_q11",
+        "essayId":  "essay_c5",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "section":  "Tự luận · Câu 5 (tr. 134–136)",
+        "source":  "essay",
+        "q":  "Mục tiêu đến năm 2030 (kỷ niệm 100 năm thành lập Đảng) và tầm nhìn đến năm 2045 (kỷ niệm 100 năm thành lập nước) của Đại hội XIII lần lượt là gì?",
+        "options":  [
+                        "2030: vượt thu nhập trung bình thấp; 2045: thu nhập trung bình cao",
+                        "2030: nước nông nghiệp hiện đại; 2045: nước đang phát triển",
+                        "2030: nước phát triển thu nhập cao; 2045: hoàn thành quá độ lên CNCS",
+                        "2030: nước đang phát triển có công nghiệp hiện đại, thu nhập trung bình cao; 2045: trở thành nước phát triển, thu nhập cao"
+                    ],
+        "ans":  3,
+        "explain":  "Trang 134–135 \u0026 văn kiện ĐH XIII: 2030 (100 năm thành lập Đảng) — công nghiệp hiện đại, thu nhập trung bình cao; 2045 (100 năm thành lập nước) — nước phát triển, thu nhập cao theo định hướng XHCN."
+    },
+    {
+        "uid":  "essay_c5_q12",
+        "essayId":  "essay_c5",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "section":  "Tự luận · Câu 5 (tr. 134–136)",
+        "source":  "essay",
+        "q":  "Trong 6 nhiệm vụ trọng tâm của Đại hội XIII (tr. 135), nhiệm vụ thứ (1) và thứ (2) tập trung vào vấn đề gì?",
+        "options":  [
+                        "(1) Đẩy mạnh ngoại giao song phương; (2) Cải cách tiền lương khu vực tư nhân",
+                        "(1) Phát triển kinh tế biển; (2) Xóa bỏ hoàn toàn doanh nghiệp nhà nước",
+                        "(1) Xây dựng, chỉnh đốn Đảng và Nhà nước pháp quyền XHCN trong sạch, vững mạnh; (2) Kiểm soát đại dịch Covid-19, phục hồi phát triển KT-XH, đổi mới mô hình tăng trưởng và hoàn thiện thể chế KTTT định hướng XHCN",
+                        "(1) Phòng chống biến đổi khí hậu; (2) Phổ cập giáo dục đại học"
+                    ],
+        "ans":  2,
+        "explain":  "Trang 135: Nhiệm vụ (1) tập trung xây dựng chỉnh đốn Đảng, Nhà nước pháp quyền XHCN; Nhiệm vụ (2) gắn sát bối cảnh 2021 — kiểm soát dịch Covid-19, phục hồi KT-XH, đổi mới mô hình tăng trưởng, hoàn thiện thể chế KTTT định hướng XHCN."
+    },
+    {
+        "uid":  "essay_c5_q13",
+        "essayId":  "essay_c5",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "section":  "Tự luận · Câu 5 (tr. 134–136)",
+        "source":  "essay",
+        "q":  "Nhiệm vụ trọng tâm thứ (3) và thứ (4) của Đại hội XIII (tr. 135–136) nhấn mạnh những phương diện nào?",
+        "options":  [
+                        "Cải cách hành chính công và thu hút vốn FDI",
+                        "(3) Quản lý tài nguyên đất đai; (4) Hoàn thiện hệ thống pháp luật",
+                        "(3) Giữ vững độc lập tự chủ, nâng cao hiệu quả đối ngoại, hội nhập quốc tế, tăng cường tiềm lực QP-AN bảo vệ vững chắc Tổ quốc; (4) Khơi dậy khát vọng phồn vinh hạnh phúc, phát huy giá trị văn hóa và sức mạnh con người Việt Nam",
+                        "(3) Kiểm soát đại dịch Covid-19; (4) Xây dựng kết cấu hạ tầng số"
+                    ],
+        "ans":  2,
+        "explain":  "Trang 135–136: Nhiệm vụ (3) về đối ngoại, hội nhập và QP-AN bảo vệ độc lập, chủ quyền, biển đảo, vùng trời; Nhiệm vụ (4) về văn hóa, sức mạnh con người và khát vọng phồn vinh hạnh phúc."
+    },
+    {
+        "uid":  "essay_c5_q14",
+        "essayId":  "essay_c5",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "section":  "Tự luận · Câu 5 (tr. 134–136)",
+        "source":  "essay",
+        "q":  "Nhiệm vụ trọng tâm thứ (5) và thứ (6) của Đại hội XIII (tr. 136) đề cập đến hai nhóm vấn đề nào?",
+        "options":  [
+                        "(5) Phát triển công nghiệp nặng; (6) Xây dựng nông thôn mới kiểu mẫu",
+                        "(5) Hoàn thiện đồng bộ hệ thống pháp luật, phát huy dân chủ XHCN, quyền làm chủ của nhân dân và kỷ cương xã hội; (6) Quản lý chặt chẽ đất đai, tài nguyên, bảo vệ môi trường và thích ứng biến đổi khí hậu",
+                        "(5) Kiểm soát lạm phát; (6) Mở rộng thị trường chứng khoán",
+                        "(5) Tinh giản biên chế quân đội; (6) Phát triển du lịch biển đảo"
+                    ],
+        "ans":  1,
+        "explain":  "Trang 136: Nhiệm vụ (5) nhấn mạnh pháp luật, dân chủ XHCN, pháp chế, kỷ cương xã hội; Nhiệm vụ (6) nhấn mạnh quản lý đất đai, tài nguyên, bảo vệ môi trường và chủ động thích ứng biến đổi khí hậu."
+    },
+    {
+        "uid":  "essay_c5_q15",
+        "essayId":  "essay_c5",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "section":  "Tự luận · Câu 5 (tr. 134–136)",
+        "source":  "essay",
+        "q":  "Ba đột phá chiến lược mà Đại hội XIII chỉ ra (tr. 136) là bộ ba nào sau đây?",
+        "options":  [
+                        "Hoàn thiện đồng bộ thể chế phát triển; Phát triển nguồn nhân lực (nhất là nhân lực chất lượng cao); Xây dựng hệ thống kết cấu hạ tầng đồng bộ, hiện đại",
+                        "Nông nghiệp – Công nghiệp nhẹ – Xuất khẩu",
+                        "Xóa bao cấp – Giá, lương, tiền – Kinh tế nhiều thành phần",
+                        "Đối ngoại đa phương – Quốc phòng toàn dân – Văn hóa tiên tiến"
+                    ],
+        "ans":  0,
+        "explain":  "Trang 136: 3 đột phá chiến lược của Đại hội XIII gồm: (1) Thể chế phát triển đồng bộ; (2) Nguồn nhân lực, nhất là nhân lực chất lượng cao; (3) Hệ thống kết cấu hạ tầng đồng bộ, hiện đại."
+    },
+    {
+        "uid":  "essay_c5_q16",
+        "essayId":  "essay_c5",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "section":  "Tự luận · Câu 5 (tr. 134–136)",
+        "source":  "essay",
+        "q":  "Trong 3 đột phá chiến lược của Đại hội XIII (tr. 136), đột phá thứ nhất (về thể chế) có tên gọi chính xác trong giáo trình là gì?",
+        "options":  [
+                        "Hoàn thiện thể chế kinh tế bao cấp",
+                        "Xây dựng thể chế quản lý hành chính mệnh lệnh",
+                        "Hoàn thiện riêng thể chế tài chính – ngân hàng",
+                        "Hoàn thiện đồng bộ thể chế phát triển"
+                    ],
+        "ans":  3,
+        "explain":  "Trang 136: Đột phá thứ nhất là “hoàn thiện đồng bộ thể chế phát triển” (mở rộng hơn so với chỉ nói riêng thể chế kinh tế, bao quát thể chế KTTT định hướng XHCN và phát triển bền vững)."
+    },
+    {
+        "uid":  "essay_c5_q17",
+        "essayId":  "essay_c5",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "section":  "Tự luận · Câu 5 (tr. 134–136)",
+        "source":  "essay",
+        "q":  "Trong đột phá chiến lược thứ hai về nguồn nhân lực (tr. 136), Đại hội XIII đặc biệt nhấn mạnh nhóm đối tượng nào?",
+        "options":  [
+                        "Lao động phổ thông giá rẻ",
+                        "Nhân lực làm việc tại nước ngoài",
+                        "Lao động thủ công truyền thống",
+                        "Nguồn nhân lực chất lượng cao"
+                    ],
+        "ans":  3,
+        "explain":  "Trang 136: Đột phá thứ hai là “phát triển nguồn nhân lực, nhất là nguồn nhân lực chất lượng cao”, đáp ứng yêu cầu cách mạng công nghiệp lần thứ tư và hội nhập quốc tế."
+    },
+    {
+        "uid":  "essay_c5_q18",
+        "essayId":  "essay_c5",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "section":  "Tự luận · Câu 5 (tr. 134–136)",
+        "source":  "essay",
+        "q":  "Đột phá chiến lược thứ ba của Đại hội XIII (tr. 136) hướng tới xây dựng hệ thống kết cấu hạ tầng theo hai tiêu chí cốt lõi nào?",
+        "options":  [
+                        "Đơn giản, tiết kiệm",
+                        "Tập trung riêng ở nông thôn",
+                        "Đồng bộ, hiện đại",
+                        "Chỉ ưu tiên hạ tầng giao thông đường thủy"
+                    ],
+        "ans":  2,
+        "explain":  "Trang 136: Đột phá thứ ba là “Xây dựng hệ thống kết cấu hạ tầng đồng bộ, hiện đại” cả về kinh tế và xã hội, trong đó chú trọng hạ tầng giao thông, năng lượng, hạ tầng số."
+    },
+    {
+        "uid":  "essay_c5_q19",
+        "essayId":  "essay_c5",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "section":  "Tự luận · Câu 5 (tr. 134–136)",
+        "source":  "essay",
+        "q":  "Trong quá trình thực hiện Nghị quyết Đại hội XIII, Bộ Chính trị ban hành Nghị quyết số 57-NQ/TW ngày 22-12-2024 (tr. 136) về nội dung đột phá nào?",
+        "options":  [
+                        "Phát triển bền vững kinh tế biển Việt Nam đến 2030",
+                        "Đột phá phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia",
+                        "Cải cách chính sách tiền lương đối với cán bộ, công chức",
+                        "Sắp xếp, cổ phần hóa doanh nghiệp nhà nước"
+                    ],
+        "ans":  1,
+        "explain":  "Trang 136: Nghị quyết 57-NQ/TW (22/12/2024) xác định phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia là đột phá quan trọng hàng đầu, động lực chính đưa đất nước bứt phá trong kỷ nguyên mới."
+    },
+    {
+        "uid":  "essay_c5_q20",
+        "essayId":  "essay_c5",
+        "chapter":  3,
+        "chapterKey":  "3",
+        "section":  "Tự luận · Câu 5 (tr. 134–136)",
+        "source":  "essay",
+        "q":  "Ý nghĩa lịch sử to lớn của Đại hội XIII đối với sự nghiệp phát triển đất nước Việt Nam là gì?",
+        "options":  [
+                        "Là dấu mốc định hướng chiến lược, tổng kết 35 năm đổi mới, khơi dậy khát vọng phát triển phồn vinh, hạnh phúc, tạo nền tảng vững chắc để Việt Nam thực hiện mục tiêu 2030 và tầm nhìn 2045 trở thành nước phát triển theo định hướng XHCN",
+                        "Mở đầu công cuộc xóa bỏ cơ chế bao cấp năm 1986",
+                        "Đánh dấu việc Việt Nam chính thức gia nhập ASEAN và WTO",
+                        "Thông qua Cương lĩnh xây dựng đất nước lần đầu tiên năm 1991"
+                    ],
+        "ans":  0,
+        "explain":  "Đại hội XIII mang tầm vóc định hướng chiến lược dài hạn (2025 – 2030 – 2045), kết tinh 35 năm đổi mới, khơi dậy ý chí tự cường và khát vọng phát triển đất nước phồn vinh, hạnh phúc."
+    }
+];
   </script>
 
   <script>
@@ -4260,6 +5758,21 @@ const DECKS = [];
         Q_MAP[obj.uid] = obj;
       });
     });
+    if (typeof ESSAY_QUESTIONS !== 'undefined' && Array.isArray(ESSAY_QUESTIONS)) {
+      ESSAY_QUESTIONS.forEach((eq, idx) => {
+        const obj = {
+          ...eq,
+          deckId: 0,
+          deckTitle: 'Luyện Tự luận trọng tâm',
+          source: 'essay',
+          chapter: Number(eq.chapter || eq.chapterKey || 1),
+          chapterKey: String(eq.chapterKey ?? eq.chapter ?? '1'),
+          indexInDeck: idx + 1
+        };
+        ALL_QS.push(obj);
+        Q_MAP[obj.uid] = obj;
+      });
+    }
     store.customQs.forEach((cq, idx) => {
       const obj = {
         ...cq,
@@ -4296,10 +5809,14 @@ const DECKS = [];
     examSession: null, // { title, deckId, items: [{uid, optOrder, chosen, flagged}], idx, totalSec, remainSec, startedAt, finishedAt, reviewFilter, fromHistoryId }
     examTimer: null,
     showSubmitModal: false,
-    // Practice state
-    pracDeck: 'all', // 'all' | 'ch_0'..'ch_3' | 'deck_1'..'deck_10'
+    // Practice state (3 modes: 'essay' | 'workbook' | 'all')
+    pracMode: 'essay',
+    pracEssayTopic: 'all', // 'all' | 'essay_c1' | 'essay_c2' | 'essay_c3' | 'essay_c5'
+    pracShowOutline: false,
+    pracWbChapter: 'all', // 'all' | '1' | '2' | '3'
+    pracDeck: 'all', // 'all' | 'ch_0'..'ch_3' | 'deck_1'..'deck_10' | 'essay_all' | 'essay_c1'..
     pracStatus: 'all', // 'all' | 'wrong' | 'starred' | 'unseen' | 'ok'
-    pracSource: 'all', // 'all' | 'word' | 'slide' | 'custom'
+    pracSource: 'all', // 'all' | 'essay' | 'word' | 'slide' | 'custom'
     pracSearch: '',
     pracIdx: 0,
     pracRoundAnswers: {}, // uid -> chosenIdx
@@ -4376,7 +5893,8 @@ const DECKS = [];
   }
 
   function sourceLabel(src) {
-    if (src === 'word') return 'Ngân hàng gốc (Word)';
+    if (src === 'essay') return 'Tự luận trọng tâm';
+    if (src === 'word') return 'Vở bài tập (90 câu Word)';
     if (src === 'custom') return 'Đề tự Import';
     return 'Slide HVNH';
   }
@@ -4512,16 +6030,28 @@ const DECKS = [];
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // Practice filtering
+  // Practice filtering (supports 3 sections: essay | workbook | all)
   function getPracticeList() {
     const qLower = ui.pracSearch.trim().toLowerCase();
     return ALL_QS.filter((q) => {
-      if (ui.pracDeck.startsWith('deck_')) {
-        if (q.deckId !== Number(ui.pracDeck.replace('deck_', ''))) return false;
-      } else if (ui.pracDeck.startsWith('ch_')) {
-        if (q.chapterKey !== ui.pracDeck.replace('ch_', '')) return false;
+      if (ui.pracMode === 'essay') {
+        if (q.source !== 'essay') return false;
+        if (ui.pracEssayTopic !== 'all' && q.essayId !== ui.pracEssayTopic) return false;
+      } else if (ui.pracMode === 'workbook') {
+        if (q.source !== 'word') return false;
+        if (ui.pracWbChapter !== 'all' && q.chapterKey !== ui.pracWbChapter) return false;
+      } else {
+        if (ui.pracDeck.startsWith('deck_')) {
+          if (q.deckId !== Number(ui.pracDeck.replace('deck_', ''))) return false;
+        } else if (ui.pracDeck.startsWith('ch_')) {
+          if (q.chapterKey !== ui.pracDeck.replace('ch_', '')) return false;
+        } else if (ui.pracDeck === 'essay_all') {
+          if (q.source !== 'essay') return false;
+        } else if (ui.pracDeck.startsWith('essay_')) {
+          if (q.essayId !== ui.pracDeck) return false;
+        }
+        if (ui.pracSource !== 'all' && q.source !== ui.pracSource) return false;
       }
-      if (ui.pracSource !== 'all' && q.source !== ui.pracSource) return false;
       if (ui.pracStatus === 'wrong' && !store.wrongBook[q.uid]) return false;
       if (ui.pracStatus === 'starred' && !store.starred[q.uid]) return false;
       if (ui.pracStatus === 'unseen' && store.answered[q.uid]) return false;
@@ -4544,6 +6074,10 @@ const DECKS = [];
         if (q.deckId !== Number(ui.fcDeck.replace('deck_', ''))) return false;
       } else if (ui.fcDeck.startsWith('ch_')) {
         if (q.chapterKey !== ui.fcDeck.replace('ch_', '')) return false;
+      } else if (ui.fcDeck === 'essay_all') {
+        if (q.source !== 'essay') return false;
+      } else if (ui.fcDeck.startsWith('essay_')) {
+        if (q.essayId !== ui.fcDeck) return false;
       }
       if (ui.fcSection !== 'all' && q.section !== ui.fcSection) return false;
       if (ui.fcHideMastered && store.masteredFc[q.uid]) return false;
@@ -4688,18 +6222,21 @@ const DECKS = [];
         </div>
         <h1 class="font-serif">Chinh phục điểm A+ Lịch sử Đảng Cộng sản Việt Nam</h1>
         <p class="hero-desc">
-          Ôn tập hệ thống 10 đề chuẩn (90 câu ngân hàng gốc + 210 câu Slide HVNH) kèm giải thích giáo trình, thi thử bấm giờ chuẩn phòng thi máy, tra cứu Bảng Đại hội I–XIV và tự động lưu Sổ tay câu sai.
+          Ôn tập chia 3 phần: Luyện 4 câu tự luận trọng tâm bằng trắc nghiệm (80 câu), Trắc nghiệm Vở bài tập (90 câu Word gốc) và Tổng hợp 10 đề chuẩn (380 câu), kèm thi thử bấm giờ, Bảng Đại hội I–XIV và Sổ tay câu sai.
         </p>
         <div class="hero-actions">
-          <button data-action="quick-exam-60" class="btn btn-gold">
-            ${ICONS.clock} Thi thử chuẩn HVNH (60 câu • 50p) →
+          <button data-action="open-practice-essay" class="btn btn-gold">
+            ${ICONS.book} Luyện 4 câu Tự luận (80 câu) →
           </button>
-          <button data-action="open-congress-table" class="btn btn-glass">
-            ${ICONS.layers} Bảng Đại hội I–XIV & Flashcard
+          <button data-action="open-practice-workbook" class="btn btn-glass">
+            ${ICONS.check} Ôn Vở bài tập (90 câu)
+          </button>
+          <button data-action="quick-exam-60" class="btn btn-glass">
+            ${ICONS.clock} Thi thử (60 câu • 50p)
           </button>
           ${wrongCnt > 0
             ? `<button data-action="open-wrong-book" class="btn btn-glass-warn">${ICONS.alert} Ôn lại ${wrongCnt} câu đã sai</button>`
-            : `<button data-action="start-deck-exam" data-id="1" class="btn btn-glass">${ICONS.book} Làm nhanh Đề 1 (30 câu)</button>`
+            : `<button data-action="open-congress-table" class="btn btn-glass">${ICONS.layers} Bảng Đại hội I–XIV</button>`
           }
         </div>
       </section>
@@ -4916,8 +6453,9 @@ const DECKS = [];
               </div>
               <label class="text-xs muted font-semibold" style="margin-top:6px;">Nguồn câu hỏi:</label>
               <select id="exam-source" class="select w-full">
-                <option value="all" ${st.source === 'all' ? 'selected' : ''}>Tất cả ngân hàng (${ALL_QS.length} câu)</option>
-                <option value="word" ${st.source === 'word' ? 'selected' : ''}>Chỉ Ngân hàng gốc Word (90 câu)</option>
+                <option value="all" ${st.source === 'all' ? 'selected' : ''}>Tất cả ngân hàng (${ALL_QS.length} câu — gồm Tự luận & 10 Đề)</option>
+                <option value="essay" ${st.source === 'essay' ? 'selected' : ''}>Chỉ Luyện Tự luận trọng tâm (${ALL_QS.filter((q) => q.source === 'essay').length} câu)</option>
+                <option value="word" ${st.source === 'word' ? 'selected' : ''}>Chỉ Vở bài tập Word gốc (90 câu)</option>
                 <option value="slide" ${st.source === 'slide' ? 'selected' : ''}>Chỉ Biên soạn Slide HVNH (210 câu)</option>
                 ${store.customQs.length ? `<option value="custom" ${st.source === 'custom' ? 'selected' : ''}>Chỉ Đề tự Import (${store.customQs.length} câu)</option>` : ''}
               </select>
@@ -5184,56 +6722,182 @@ const DECKS = [];
     `;
   }
 
-  // ==================== TAB 3: ÔN TẬP ====================
+  // ==================== TAB 3: ÔN TẬP (CHIA 3 MỤC) ====================
   function renderPractice() {
     const list = getPracticeList();
     if (ui.pracIdx >= list.length) ui.pracIdx = 0;
     const q = list[ui.pracIdx];
+
+    const essayQs = ALL_QS.filter((x) => x.source === 'essay');
+    const essayDone = essayQs.filter((x) => store.answered[x.uid] && store.answered[x.uid].ok).length;
+    const wbQs = ALL_QS.filter((x) => x.source === 'word');
+    const wbDone = wbQs.filter((x) => store.answered[x.uid] && store.answered[x.uid].ok).length;
+    const allDone = ALL_QS.filter((x) => store.answered[x.uid] && store.answered[x.uid].ok).length;
+
     const wrongCnt = Object.keys(store.wrongBook).filter((k) => Q_MAP[k]).length;
+    const starCnt = Object.keys(store.starred).filter((k) => Q_MAP[k]).length;
+    const topicsList = (typeof ESSAY_TOPICS !== 'undefined' && Array.isArray(ESSAY_TOPICS)) ? ESSAY_TOPICS : [];
+    const selectedTopic = ui.pracEssayTopic === 'all' ? null : topicsList.find((t) => t.id === ui.pracEssayTopic);
 
     return `
-      <!-- Practice Toolbar -->
+      <!-- 3-Part Practice Mode Switcher -->
+      <section class="prac-mode-grid">
+        <button data-action="prac-mode" data-val="essay" class="prac-mode-card ${ui.pracMode === 'essay' ? 'active' : ''}">
+          <div class="row-between">
+            <div class="flex-wrap" style="gap:8px;">
+              <span class="prac-mode-num">1</span>
+              <span class="prac-mode-title">Luyện ôn tập tự luận</span>
+            </div>
+            <span class="badge ${ui.pracMode === 'essay' ? 'badge-gold' : 'badge-neutral'} font-mono">${essayDone}/${essayQs.length}</span>
+          </div>
+          <div class="prac-mode-desc">4 câu tự luận trọng tâm (Câu 1, 2, 3, 5 · tr. 25–136) chuyển hóa thành trắc nghiệm bám sát từng ý giáo trình + khung ý nhớ nhanh.</div>
+        </button>
+
+        <button data-action="prac-mode" data-val="workbook" class="prac-mode-card ${ui.pracMode === 'workbook' ? 'active' : ''}">
+          <div class="row-between">
+            <div class="flex-wrap" style="gap:8px;">
+              <span class="prac-mode-num">2</span>
+              <span class="prac-mode-title">Ôn tập theo Vở bài tập</span>
+            </div>
+            <span class="badge ${ui.pracMode === 'workbook' ? 'badge-gold' : 'badge-neutral'} font-mono">${wbDone}/${wbQs.length}</span>
+          </div>
+          <div class="prac-mode-desc">Trọn bộ 90 câu trắc nghiệm gốc từ file Word Chương 1, 2, 3 (mỗi chương 30 câu) đã rà soát đáp án chuẩn.</div>
+        </button>
+
+        <button data-action="prac-mode" data-val="all" class="prac-mode-card ${ui.pracMode === 'all' ? 'active' : ''}">
+          <div class="row-between">
+            <div class="flex-wrap" style="gap:8px;">
+              <span class="prac-mode-num">3</span>
+              <span class="prac-mode-title">Tổng hợp như web</span>
+            </div>
+            <span class="badge ${ui.pracMode === 'all' ? 'badge-gold' : 'badge-neutral'} font-mono">${allDone}/${ALL_QS.length}</span>
+          </div>
+          <div class="prac-mode-desc">Toàn bộ ngân hàng ${ALL_QS.length} câu (gồm cả 80 câu Tự luận, 90 câu Vở bài tập, 210 câu Slide HVNH & 10 Đề chuẩn).</div>
+        </button>
+      </section>
+
+      <!-- Contextual Toolbar per Mode -->
       <div class="card pad-sm stack-sm">
-        <div class="row-between">
-          <div class="flex-wrap">
-            <select id="prac-deck" class="select">
-              <option value="all" ${ui.pracDeck === 'all' ? 'selected' : ''}>Tất cả Chương & 10 Đề (${ALL_QS.length})</option>
-              <optgroup label="Theo Chương">
-                ${CHAPTER_META.map((c) => `<option value="ch_${c.key}" ${ui.pracDeck === `ch_${c.key}` ? 'selected' : ''}>${c.badge} (${c.period})</option>`).join('')}
-              </optgroup>
-              <optgroup label="Theo 10 Đề chuẩn">
-                ${DECKS.map((d) => `<option value="deck_${d.id}" ${ui.pracDeck === `deck_${d.id}` ? 'selected' : ''}>${esc(d.title)}</option>`).join('')}
-              </optgroup>
-            </select>
-
-            <select id="prac-status" class="select">
-              <option value="all" ${ui.pracStatus === 'all' ? 'selected' : ''}>Mọi trạng thái</option>
-              <option value="wrong" ${ui.pracStatus === 'wrong' ? 'selected' : ''}>Sổ tay câu sai (${wrongCnt})</option>
-              <option value="starred" ${ui.pracStatus === 'starred' ? 'selected' : ''}>Đã đánh dấu ★ (${Object.keys(store.starred).filter((k) => Q_MAP[k]).length})</option>
-              <option value="unseen" ${ui.pracStatus === 'unseen' ? 'selected' : ''}>Chưa làm</option>
-              <option value="ok" ${ui.pracStatus === 'ok' ? 'selected' : ''}>Đã làm đúng</option>
-            </select>
-
-            <select id="prac-source" class="select">
-              <option value="all" ${ui.pracSource === 'all' ? 'selected' : ''}>Mọi nguồn</option>
-              <option value="word" ${ui.pracSource === 'word' ? 'selected' : ''}>Ngân hàng gốc Word (90)</option>
-              <option value="slide" ${ui.pracSource === 'slide' ? 'selected' : ''}>Slide HVNH (210)</option>
-              ${store.customQs.length ? `<option value="custom" ${ui.pracSource === 'custom' ? 'selected' : ''}>Đề tự Import (${store.customQs.length})</option>` : ''}
-            </select>
+        ${ui.pracMode === 'essay' ? `
+          <div class="row-between">
+            <div class="flex-wrap">
+              <button data-action="prac-essay-topic" data-val="all" class="btn btn-sm ${ui.pracEssayTopic === 'all' ? 'btn-navy' : ''}">Tất cả 4 câu (${essayQs.length})</button>
+              ${topicsList.map((t) => {
+                const cnt = essayQs.filter((x) => x.essayId === t.id).length;
+                return `<button data-action="prac-essay-topic" data-val="${t.id}" class="btn btn-sm ${ui.pracEssayTopic === t.id ? 'btn-navy' : ''}">${esc(t.shortTitle)} (${cnt})</button>`;
+              }).join('')}
+            </div>
+            <button data-action="prac-toggle-outline" class="btn btn-sm ${ui.pracShowOutline ? 'btn-gold' : 'btn-outline-gold'}">
+              ${ui.pracShowOutline ? '▲ Ẩn khung ý tự luận' : '📋 Xem khung ý tự luận'}
+            </button>
           </div>
-
-          <div class="flex-wrap">
-            <input id="prac-search" type="text" class="input" style="width:220px;" value="${esc(ui.pracSearch)}" placeholder="Tìm câu hỏi, năm, Nghị quyết..." />
-            <button data-action="prac-reset-round" class="btn btn-sm">Làm lại lượt này</button>
+          ${ui.pracShowOutline ? `
+            <div class="essay-outline-box">
+              ${selectedTopic ? `
+                <div class="row-between">
+                  <span class="font-bold text-sm" style="color:var(--navy)">${esc(selectedTopic.title)}</span>
+                  <span class="badge badge-gold">${esc(selectedTopic.pages)}</span>
+                </div>
+                <ul class="essay-outline-list">
+                  ${selectedTopic.outline.map((line) => `<li>${esc(line)}</li>`).join('')}
+                </ul>
+              ` : topicsList.map((t) => `
+                <div class="stack-sm">
+                  <div class="row-between">
+                    <span class="font-bold text-sm" style="color:var(--navy)">${esc(t.title)}</span>
+                    <span class="badge badge-neutral">${esc(t.pages)}</span>
+                  </div>
+                  <ul class="essay-outline-list">
+                    ${t.outline.map((line) => `<li>${esc(line)}</li>`).join('')}
+                  </ul>
+                </div>
+              `).join('<div class="divider"></div>')}
+            </div>
+          ` : ''}
+          <div class="row-between divider">
+            <div class="flex-wrap">
+              <select id="prac-status" class="select">
+                <option value="all" ${ui.pracStatus === 'all' ? 'selected' : ''}>Mọi trạng thái</option>
+                <option value="wrong" ${ui.pracStatus === 'wrong' ? 'selected' : ''}>Sổ tay câu sai</option>
+                <option value="starred" ${ui.pracStatus === 'starred' ? 'selected' : ''}>Đã đánh dấu ★</option>
+                <option value="unseen" ${ui.pracStatus === 'unseen' ? 'selected' : ''}>Chưa làm</option>
+                <option value="ok" ${ui.pracStatus === 'ok' ? 'selected' : ''}>Đã làm đúng</option>
+              </select>
+              <span class="text-xs muted">Đang lọc: <strong style="color:var(--text)" class="font-mono">${list.length}</strong> câu trắc nghiệm tự luận</span>
+            </div>
+            <div class="flex-wrap">
+              <input id="prac-search" type="text" class="input" style="width:220px;" value="${esc(ui.pracSearch)}" placeholder="Tìm mốc năm, khẩu hiệu, ý..." />
+              <button data-action="prac-reset-round" class="btn btn-sm">Làm lại lượt này</button>
+            </div>
           </div>
-        </div>
+        ` : ui.pracMode === 'workbook' ? `
+          <div class="row-between">
+            <div class="flex-wrap">
+              <button data-action="prac-wb-ch" data-val="all" class="btn btn-sm ${ui.pracWbChapter === 'all' ? 'btn-navy' : ''}">Tất cả 3 Chương (${wbQs.length})</button>
+              ${['1', '2', '3'].map((ck) => {
+                const cnt = wbQs.filter((x) => x.chapterKey === ck).length;
+                return `<button data-action="prac-wb-ch" data-val="${ck}" class="btn btn-sm ${ui.pracWbChapter === ck ? 'btn-navy' : ''}">Chương ${ck} (${cnt} câu)</button>`;
+              }).join('')}
+            </div>
+            <div class="flex-wrap">
+              <select id="prac-status" class="select">
+                <option value="all" ${ui.pracStatus === 'all' ? 'selected' : ''}>Mọi trạng thái</option>
+                <option value="wrong" ${ui.pracStatus === 'wrong' ? 'selected' : ''}>Sổ tay câu sai</option>
+                <option value="starred" ${ui.pracStatus === 'starred' ? 'selected' : ''}>Đã đánh dấu ★</option>
+                <option value="unseen" ${ui.pracStatus === 'unseen' ? 'selected' : ''}>Chưa làm</option>
+                <option value="ok" ${ui.pracStatus === 'ok' ? 'selected' : ''}>Đã làm đúng</option>
+              </select>
+              <input id="prac-search" type="text" class="input" style="width:210px;" value="${esc(ui.pracSearch)}" placeholder="Tìm trong 90 câu VBT..." />
+              <button data-action="prac-reset-round" class="btn btn-sm">Làm lại lượt này</button>
+            </div>
+          </div>
+        ` : `
+          <div class="row-between">
+            <div class="flex-wrap">
+              <select id="prac-deck" class="select">
+                <option value="all" ${ui.pracDeck === 'all' ? 'selected' : ''}>Tất cả Chương, 10 Đề & Tự luận (${ALL_QS.length})</option>
+                <optgroup label="Luyện 4 Câu Tự luận trọng tâm">
+                  <option value="essay_all" ${ui.pracDeck === 'essay_all' ? 'selected' : ''}>Tất cả 4 Câu Tự luận (${essayQs.length} câu)</option>
+                  ${topicsList.map((t) => `<option value="${t.id}" ${ui.pracDeck === t.id ? 'selected' : ''}>${esc(t.shortTitle)}</option>`).join('')}
+                </optgroup>
+                <optgroup label="Theo Chương">
+                  ${CHAPTER_META.map((c) => `<option value="ch_${c.key}" ${ui.pracDeck === `ch_${c.key}` ? 'selected' : ''}>${c.badge} (${c.period})</option>`).join('')}
+                </optgroup>
+                <optgroup label="Theo 10 Đề chuẩn">
+                  ${DECKS.map((d) => `<option value="deck_${d.id}" ${ui.pracDeck === `deck_${d.id}` ? 'selected' : ''}>${esc(d.title)}</option>`).join('')}
+                </optgroup>
+              </select>
+
+              <select id="prac-status" class="select">
+                <option value="all" ${ui.pracStatus === 'all' ? 'selected' : ''}>Mọi trạng thái</option>
+                <option value="wrong" ${ui.pracStatus === 'wrong' ? 'selected' : ''}>Sổ tay câu sai (${wrongCnt})</option>
+                <option value="starred" ${ui.pracStatus === 'starred' ? 'selected' : ''}>Đã đánh dấu ★ (${starCnt})</option>
+                <option value="unseen" ${ui.pracStatus === 'unseen' ? 'selected' : ''}>Chưa làm</option>
+                <option value="ok" ${ui.pracStatus === 'ok' ? 'selected' : ''}>Đã làm đúng</option>
+              </select>
+
+              <select id="prac-source" class="select">
+                <option value="all" ${ui.pracSource === 'all' ? 'selected' : ''}>Mọi nguồn (${ALL_QS.length})</option>
+                <option value="essay" ${ui.pracSource === 'essay' ? 'selected' : ''}>Tự luận trọng tâm (${essayQs.length})</option>
+                <option value="word" ${ui.pracSource === 'word' ? 'selected' : ''}>Vở bài tập Word (${wbQs.length})</option>
+                <option value="slide" ${ui.pracSource === 'slide' ? 'selected' : ''}>Slide HVNH (210)</option>
+                ${store.customQs.length ? `<option value="custom" ${ui.pracSource === 'custom' ? 'selected' : ''}>Đề tự Import (${store.customQs.length})</option>` : ''}
+              </select>
+            </div>
+
+            <div class="flex-wrap">
+              <input id="prac-search" type="text" class="input" style="width:220px;" value="${esc(ui.pracSearch)}" placeholder="Tìm câu hỏi, năm, Nghị quyết..." />
+              <button data-action="prac-reset-round" class="btn btn-sm">Làm lại lượt này</button>
+            </div>
+          </div>
+        `}
       </div>
 
       ${!q ? `
         <div class="card pad" style="text-align:center;">
           <p class="font-bold">Không có câu hỏi nào khớp với bộ lọc hiện tại.</p>
           <p class="text-xs muted" style="margin:6px 0 14px;">Nếu bạn đang mở Sổ tay câu sai, xin chúc mừng — chưa có câu nào bị sai!</p>
-          <button data-action="prac-clear-filters" class="btn btn-navy">Xem tất cả ${ALL_QS.length} câu</button>
+          <button data-action="prac-clear-filters" class="btn btn-navy">Xóa bộ lọc để xem lại</button>
         </div>
       ` : (() => {
         const chosen = ui.pracRoundAnswers[q.uid];
@@ -5247,8 +6911,8 @@ const DECKS = [];
               <div class="row-between">
                 <div class="flex-wrap">
                   <span class="badge badge-navy font-mono">Câu ${ui.pracIdx + 1} / ${list.length}</span>
-                  ${q.deckId ? `<span class="badge badge-neutral">Đề ${q.deckId}</span>` : ''}
-                  <span class="badge badge-neutral">Mục ${esc(q.section)}</span>
+                  ${q.deckId ? `<span class="badge badge-neutral">Đề ${q.deckId}</span>` : (q.source === 'essay' ? `<span class="badge badge-gold">Tự luận</span>` : '')}
+                  <span class="badge badge-neutral">${q.source === 'essay' ? esc(q.section) : `Mục ${esc(q.section)}`}</span>
                   <span class="text-xs muted">${sourceLabel(q.source)}</span>
                 </div>
                 <div class="flex-wrap">
@@ -5331,7 +6995,7 @@ const DECKS = [];
         <div class="subtabs">
           <button data-action="fc-subtab" data-val="cards" class="subtab ${ui.fcSubtab === 'cards' ? 'active' : ''}">Thẻ ghi nhớ 3D (${ALL_QS.length})</button>
           <button data-action="fc-subtab" data-val="congress" class="subtab ${ui.fcSubtab === 'congress' ? 'active' : ''}">Bảng Đại hội I–XIV</button>
-          <button data-action="fc-subtab" data-val="recall" class="subtab ${ui.fcSubtab === 'recall' ? 'active' : ''}">300 câu ôn nhanh</button>
+          <button data-action="fc-subtab" data-val="recall" class="subtab ${ui.fcSubtab === 'recall' ? 'active' : ''}">${ALL_QS.length} câu ôn nhanh</button>
         </div>
       </div>
 
@@ -5345,16 +7009,23 @@ const DECKS = [];
     const baseForSec = ALL_QS.filter((q) => {
       if (ui.fcDeck.startsWith('deck_')) return q.deckId === Number(ui.fcDeck.replace('deck_', ''));
       if (ui.fcDeck.startsWith('ch_')) return q.chapterKey === ui.fcDeck.replace('ch_', '');
+      if (ui.fcDeck === 'essay_all') return q.source === 'essay';
+      if (ui.fcDeck.startsWith('essay_')) return q.essayId === ui.fcDeck;
       return true;
     });
     const sections = Array.from(new Set(baseForSec.map((q) => q.section)));
     const q = ui.fcOrder.length ? Q_MAP[ui.fcOrder[ui.fcIdx]] : null;
+    const fcTopics = (typeof ESSAY_TOPICS !== 'undefined' && Array.isArray(ESSAY_TOPICS)) ? ESSAY_TOPICS : [];
 
     return `
       <div class="card pad-sm row-between">
         <div class="flex-wrap">
           <select id="fc-deck" class="select">
             <option value="all" ${ui.fcDeck === 'all' ? 'selected' : ''}>Tất cả (${ALL_QS.length} thẻ)</option>
+            <optgroup label="Luyện 4 Câu Tự luận trọng tâm">
+              <option value="essay_all" ${ui.fcDeck === 'essay_all' ? 'selected' : ''}>Tất cả 4 Câu Tự luận (80 thẻ)</option>
+              ${fcTopics.map((t) => `<option value="${t.id}" ${ui.fcDeck === t.id ? 'selected' : ''}>${esc(t.shortTitle)}</option>`).join('')}
+            </optgroup>
             <optgroup label="Theo 10 Đề chuẩn">
               ${DECKS.map((d) => `<option value="deck_${d.id}" ${ui.fcDeck === `deck_${d.id}` ? 'selected' : ''}>${esc(d.title)}</option>`).join('')}
             </optgroup>
@@ -5522,6 +7193,8 @@ const DECKS = [];
     const list = ALL_QS.filter((q) => {
       if (ui.recallDeck.startsWith('deck_') && q.deckId !== Number(ui.recallDeck.replace('deck_', ''))) return false;
       if (ui.recallDeck.startsWith('ch_') && q.chapterKey !== ui.recallDeck.replace('ch_', '')) return false;
+      if (ui.recallDeck === 'essay_all' && q.source !== 'essay') return false;
+      if (ui.recallDeck.startsWith('essay_') && ui.recallDeck !== 'essay_all' && q.essayId !== ui.recallDeck) return false;
       if (qLower.length >= 2) {
         return q.q.toLowerCase().includes(qLower) ||
           q.options.some((o) => o.toLowerCase().includes(qLower)) ||
@@ -5530,12 +7203,17 @@ const DECKS = [];
       }
       return true;
     });
+    const rcTopics = (typeof ESSAY_TOPICS !== 'undefined' && Array.isArray(ESSAY_TOPICS)) ? ESSAY_TOPICS : [];
 
     return `
       <div class="card pad-sm row-between">
         <div class="flex-wrap">
           <select id="recall-deck" class="select">
             <option value="all" ${ui.recallDeck === 'all' ? 'selected' : ''}>Tất cả (${ALL_QS.length} câu)</option>
+            <optgroup label="Luyện 4 Câu Tự luận">
+              <option value="essay_all" ${ui.recallDeck === 'essay_all' ? 'selected' : ''}>Tất cả 4 Câu Tự luận (80 câu)</option>
+              ${rcTopics.map((t) => `<option value="${t.id}" ${ui.recallDeck === t.id ? 'selected' : ''}>${esc(t.shortTitle)}</option>`).join('')}
+            </optgroup>
             <optgroup label="Theo 10 Đề">
               ${DECKS.map((d) => `<option value="deck_${d.id}" ${ui.recallDeck === `deck_${d.id}` ? 'selected' : ''}>${esc(d.title)}</option>`).join('')}
             </optgroup>
@@ -5936,8 +7614,27 @@ const DECKS = [];
       ui.fcSubtab = 'congress';
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (act === 'open-practice-essay') {
+      ui.tab = 'practice';
+      ui.pracMode = 'essay';
+      ui.pracEssayTopic = 'all';
+      ui.pracStatus = 'all';
+      ui.pracSearch = '';
+      ui.pracIdx = 0;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (act === 'open-practice-workbook') {
+      ui.tab = 'practice';
+      ui.pracMode = 'workbook';
+      ui.pracWbChapter = 'all';
+      ui.pracStatus = 'all';
+      ui.pracSearch = '';
+      ui.pracIdx = 0;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (act === 'open-wrong-book') {
       ui.tab = 'practice';
+      ui.pracMode = 'all';
       ui.pracDeck = 'all';
       ui.pracStatus = 'wrong';
       ui.pracSource = 'all';
@@ -5948,6 +7645,7 @@ const DECKS = [];
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (act === 'practice-chapter') {
       ui.tab = 'practice';
+      ui.pracMode = 'all';
       ui.pracDeck = `ch_${btn.dataset.ch}`;
       ui.pracStatus = 'all';
       ui.pracSource = 'all';
@@ -5969,6 +7667,7 @@ const DECKS = [];
       launchExam({ preset: '30_25', deckMode: `deck_${did}`, count: 30, minutes: 25, shuffleQ: false, shuffleOpt: false });
     } else if (act === 'practice-deck') {
       ui.tab = 'practice';
+      ui.pracMode = 'all';
       ui.pracDeck = `deck_${btn.dataset.id}`;
       ui.pracStatus = 'all';
       ui.pracSource = 'all';
@@ -6040,7 +7739,22 @@ const DECKS = [];
       }
     }
     // Practice actions
-    else if (act === 'prac-pick') {
+    else if (act === 'prac-mode') {
+      ui.pracMode = btn.dataset.val;
+      ui.pracIdx = 0;
+      render();
+    } else if (act === 'prac-essay-topic') {
+      ui.pracEssayTopic = btn.dataset.val;
+      ui.pracIdx = 0;
+      render();
+    } else if (act === 'prac-toggle-outline') {
+      ui.pracShowOutline = !ui.pracShowOutline;
+      render();
+    } else if (act === 'prac-wb-ch') {
+      ui.pracWbChapter = btn.dataset.val;
+      ui.pracIdx = 0;
+      render();
+    } else if (act === 'prac-pick') {
       const uid = btn.dataset.uid;
       if (ui.pracRoundAnswers[uid] !== undefined) return;
       const idx = Number(btn.dataset.idx);
@@ -6071,6 +7785,7 @@ const DECKS = [];
       showToast('Đã làm mới lượt ôn tập hiện tại');
       render();
     } else if (act === 'prac-clear-filters') {
+      ui.pracEssayTopic = 'all'; ui.pracWbChapter = 'all';
       ui.pracDeck = 'all'; ui.pracStatus = 'all'; ui.pracSource = 'all'; ui.pracSearch = ''; ui.pracIdx = 0;
       render();
     } else if (act === 'remove-wrong') {
